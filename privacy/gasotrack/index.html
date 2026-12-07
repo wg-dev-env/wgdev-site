@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gasotrack プライバシーポリシー（アプリ別） / Privacy — 【Provider Name】</title>
+<meta name="description" content="Gasotrack における情報の取り扱い（共通プライバシーポリシーのアプリ別ページ）。">
+<link rel="canonical" href="https://【ドメイン】/privacy/gasotrack/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../">【Provider Name】</a>
+    <nav class="site-nav" aria-label="サイト内 / Site">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Privacy</a>
+      <a href="../../support/">Support</a>
+      <a href="../../terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="breadcrumb"><a href="../">プライバシーポリシー / Privacy Policy</a> › Gasotrack</p>
+  <h1>Gasotrack プライバシーポリシー（アプリ別） / Gasotrack App-Specific Privacy Details</h1>
+  <p class="lang-nav"><a href="#ja">日本語</a> ・ <a href="#en">English</a></p>
+
+  <!-- 日本語 -->
+  <section id="ja">
+    <p class="date">制定日: 【制定日】</p>
+
+    <p>このページは、【提供者名】（以下「当方」といいます）の<a href="../">共通プライバシーポリシー</a>のうち、iOS / watchOS アプリケーション「Gasotrack」（以下「本アプリ」といいます）に固有の事項を定めるものです。ここに記載のない事項は、共通プライバシーポリシーに従います。</p>
+
+    <h3>1. 概要</h3>
+    <p>本アプリは、給油・充電・燃費の記録を管理するためのアプリです。<strong>本アプリはユーザー登録（アカウント作成）を必要とせず、氏名・メールアドレスなど利用者を直接特定する情報を当方が収集・保管することはありません。</strong></p>
+
+    <h3>2. 取り扱う情報</h3>
+
+    <h4>(1) 利用者が入力する記録データ</h4>
+    <p>車両情報、給油・充電記録、走行距離、費用、メモ、目標燃費・電費などの入力データは、<strong>利用者の端末内、および利用者ご自身の Apple iCloud（CloudKit のプライベートデータベース）に保存・同期</strong>されます。<strong>当方のサーバーには送信されず、当方がその内容を閲覧・取得することはできません。</strong>Apple Watch アプリとの間では、ペアリングされた iPhone と Apple Watch の間でデータをやり取りします。</p>
+    <ul><li>目的: 記録・集計・グラフ表示、ウィジェット・Apple Watch での表示、複数端末間の同期のため</li></ul>
+
+    <h4>(2) 利用状況データ（分析サービス Mixpanel）</h4>
+    <p>本アプリは、機能改善のため、分析サービス <strong>Mixpanel</strong> を利用して、アプリ内の操作イベント（例: アプリの初回起動、車両の登録、給油・充電記録の作成、CSV 出力、グラフ期間の切り替え、通知設定の切り替え）と、それに付随する値（例: 燃料の種類、満タン給油かどうか、燃費の値、充電量）を送信します。<strong>氏名・メールアドレス・連絡先など、利用者を直接特定する情報は送信しません。</strong></p>
+    <ul>
+      <li>目的: 不具合の把握、機能改善、利用傾向の分析のため</li>
+      <li>本アプリは広告目的のトラッキングを行いません。</li>
+    </ul>
+
+    <h4>(3) 位置情報</h4>
+    <p>本アプリの「自宅付近での充電リマインダー」機能を利用する場合に限り、位置情報を利用します。この機能では、利用者が設定した自宅の位置を<strong>端末内にのみ保存</strong>し、自宅付近に到着したかどうかを OS の機能で判定します（アプリを開いていないときも判定できるよう、位置情報の「常に許可」を求めます）。位置情報は<strong>当方や第三者のサーバーに送信されません</strong>。この機能の利用は任意で、許可しない場合や後から設定アプリで許可を取り消した場合でも、この機能以外は通常どおりご利用いただけます。</p>
+    <ul><li>目的: 自宅付近に到着した際に、充電・給油の記録忘れを防ぐ通知を出すため</li></ul>
+
+    <h4>(4) 通知</h4>
+    <p>本アプリは、自宅付近でのリマインダーや月次サマリーのために、端末内で作成する通知（ローカル通知）を利用します。通知の可否は端末の設定でいつでも変更できます。</p>
+
+    <h3>3. 外部サービス</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>サービス</th><th>用途</th><th>情報の流れ</th></tr></thead>
+      <tbody>
+        <tr><td data-label="サービス">Apple iCloud / CloudKit</td><td data-label="用途">記録データの保存・端末間同期</td><td data-label="情報の流れ">利用者自身の iCloud に保存（当方はアクセスできません）</td></tr>
+        <tr><td data-label="サービス">Mixpanel</td><td data-label="用途">利用状況の分析</td><td data-label="情報の流れ">上記 2(2) の操作イベントと付随する値を送信</td></tr>
+        <tr><td data-label="サービス">Google Cloud Firestore（当方が用意する燃費・ガソリンスタンド情報のデータベース）</td><td data-label="用途">カタログ燃費・スタンド情報の参照（読み取り専用）</td><td data-label="情報の流れ">車種名などの検索条件を送って該当データを受け取ります。利用者の記録データは送信しません。通信に伴い、IP アドレスなどの通信上の情報は Google のサーバーで処理されます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Mixpanel のプライバシーポリシー: <a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a></li>
+      <li>Apple のプライバシーポリシー: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+      <li>Google のプライバシーポリシー: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+    </ul>
+    <p>Mixpanel・Apple・Google のサーバーは日本国外に所在する場合があり、上記 2(2) の利用状況データなどが国外で取り扱われることがあります。</p>
+
+    <h3>4. アプリ内課金</h3>
+    <p>本アプリには、アプリ内課金はありません。</p>
+
+    <h3>5. データの保存期間と削除</h3>
+    <ul>
+      <li><strong>記録データ（端末内・iCloud 内）</strong>: 本アプリ内で個々の記録・車両を削除できます。本アプリを削除し、端末の設定アプリで iCloud 上の本アプリのデータを削除することで、記録データを消去できます。</li>
+      <li><strong>自宅の位置（端末内）</strong>: 本アプリを削除すると消去されます。</li>
+      <li><strong>利用状況データ（Mixpanel 内）</strong>: Mixpanel の保存期間に従って削除されます。</li>
+      <li>記録データは、利用者の操作でファイル（CSV・バックアップ）に書き出すことができます。書き出したファイルの保存先・共有先は利用者が選びます。</li>
+    </ul>
+
+    <h3>6. お問い合わせ</h3>
+    <ul>
+      <li>提供者: 【提供者名】</li>
+      <li>連絡先: <a href="mailto:【連絡先メールアドレス】">【連絡先メールアドレス】</a></li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- English -->
+  <section id="en" lang="en">
+    <p class="date">Effective date: 【Effective Date】</p>
+
+    <p>This page sets out the matters specific to the iOS/watchOS application "Gasotrack" (the "App") under the <a href="../#en">common Privacy Policy</a> of 【Provider Name】 ("we", "us", or "our"). Anything not covered here is governed by the common Privacy Policy.</p>
+
+    <h3>1. Overview</h3>
+    <p>The App helps you record and manage fueling, EV charging, and fuel-economy data. <strong>The App does not require sign-up or account creation, and we do not collect or store directly identifying information such as your name or email address.</strong></p>
+
+    <h3>2. Information We Handle</h3>
+
+    <h4>(1) Records you enter</h4>
+    <p>Vehicle information, fueling/charging records, mileage, costs, notes, and efficiency targets are <strong>stored on your device and synced through your own Apple iCloud (CloudKit private database)</strong>. <strong>They are not sent to our servers, and we cannot view or retrieve them.</strong> The Apple Watch app exchanges data directly between your paired iPhone and Apple Watch.</p>
+    <ul><li>Purpose: to store, summarize, and chart your records, show them in widgets and on Apple Watch, and sync them across your devices.</li></ul>
+
+    <h4>(2) Usage data (Mixpanel analytics)</h4>
+    <p>To improve the App, we use the analytics service <strong>Mixpanel</strong> to send in-app interaction events (e.g., first launch, registering a vehicle, creating a fueling or charging record, exporting CSV, switching chart periods, toggling notification settings) together with related values (e.g., fuel type, whether it was a full-tank fill, fuel-economy value, charge amount). <strong>We do not send directly identifying information such as your name, email address, or contacts.</strong></p>
+    <ul>
+      <li>Purpose: to detect issues, improve features, and understand usage trends.</li>
+      <li>The App does not track you for advertising purposes.</li>
+    </ul>
+
+    <h4>(3) Location</h4>
+    <p>Location is used only if you enable the "charging reminder near home" feature. The home location you set is <strong>stored only on your device</strong>, and the OS determines whether you have arrived near home (the App asks for "Always" location permission so this works when the App is not open). Location is <strong>never sent to our servers or to any third party.</strong> This feature is optional; declining the permission, or revoking it later in Settings, does not affect other functionality.</p>
+    <ul><li>Purpose: to remind you to record charging or fueling when you arrive near home.</li></ul>
+
+    <h4>(4) Notifications</h4>
+    <p>The App uses notifications created on your device (local notifications) for the near-home reminder and monthly summaries. You can change notification permissions at any time in Settings.</p>
+
+    <h3>3. Third-Party Services</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Service</th><th>Purpose</th><th>Data flow</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Service">Apple iCloud / CloudKit</td><td data-label="Purpose">Store and sync your records</td><td data-label="Data flow">Stored in your own iCloud (we have no access)</td></tr>
+        <tr><td data-label="Service">Mixpanel</td><td data-label="Purpose">Usage analytics</td><td data-label="Data flow">The interaction events and related values described in 2(2) are sent</td></tr>
+        <tr><td data-label="Service">Google Cloud Firestore (our database of fuel-economy and gas-station information)</td><td data-label="Purpose">Read-only reference of catalog fuel economy and station information</td><td data-label="Data flow">Search terms such as a vehicle model name are sent and matching data is returned. Your records are not sent. Network information such as your IP address is processed by Google's servers as part of the connection</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Mixpanel privacy: <a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a></li>
+      <li>Apple privacy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+      <li>Google privacy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+    </ul>
+    <p>Mixpanel, Apple, and Google servers may be located outside your country or Japan, and the usage data described in 2(2) and other information may be processed abroad.</p>
+
+    <h3>4. In-App Purchases</h3>
+    <p>The App has no in-app purchases.</p>
+
+    <h3>5. Retention and Deletion</h3>
+    <ul>
+      <li><strong>Records (on your device and in iCloud)</strong>: You can delete individual records and vehicles in the App. Deleting the App and removing its data from iCloud in the Settings app erases your records.</li>
+      <li><strong>Home location (on your device)</strong>: Erased when you delete the App.</li>
+      <li><strong>Usage data (in Mixpanel)</strong>: Deleted according to Mixpanel's retention period.</li>
+      <li>You can export your records to a file (CSV or backup). You choose where exported files are saved or shared.</li>
+    </ul>
+
+    <h3>6. Contact</h3>
+    <ul>
+      <li>Provider: 【Provider Name】</li>
+      <li>Contact: <a href="mailto:【Contact Email】">【Contact Email】</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../">プライバシーポリシー / Privacy</a> ・ <a href="../../support/">サポート / Support</a> ・ <a href="../../terms/">利用規約 / Terms</a><br>
+    © 【Provider Name】
+  </div>
+</footer>
+
+</body>
+</html>
