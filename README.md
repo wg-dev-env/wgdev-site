@@ -1,3 +1,152 @@
 # wgdev-site
 
 アプリ共通のプライバシーポリシー・サポートページ。
+
+> [!WARNING]
+> **このリポジトリのページはすべて下書きです。** 法的に確定した文面ではありません。
+> 公開前に、[要確認一覧](#要確認一覧) を片付け、文面全体（特にプライバシーポリシーの国外移転・開示請求、利用規約の免責・管轄）の内容確認を行ってください。
+> 提供者名・連絡先メール・ドメインは未確定のため、[統一トークン](#統一トークン) のまま置いています。
+
+## サイトの構成
+
+GitHub Pages でそのまま配信できる静的サイトです。素の HTML / CSS のみで、ビルド工程はありません。
+
+```
+/                       index.html                   提供者トップ（アプリ一覧・問い合わせ先）
+/privacy/               privacy/index.html           共通プライバシーポリシー
+/privacy/ramenlog/      privacy/ramenlog/index.html  一杯図鑑のアプリ別ページ（差分）
+/privacy/gasotrack/     privacy/gasotrack/index.html Gasotrack のアプリ別ページ（差分）
+/support/               support/index.html           共通サポート（問い合わせ方法・FAQ）
+/terms/                 terms/index.html             利用規約（アプリ内課金・自動更新サブスクの条件を含む）
+                        assets/style.css             全ページ共通のスタイル
+                        .nojekyll                    GitHub Pages の Jekyll 処理を止める（素の HTML をそのまま配信）
+```
+
+- 各ページは 1 ファイルに日本語（`#ja`）と英語（`#en`）を並べています。英語へのリンクは `…/#en` を使います。
+- サイト内リンクはすべて相対パスです。ドメインが決まる前でもローカルで確認でき、ドメイン確定後もそのまま動きます。
+- 体裁は Gasotrack の既存ポリシーページ（`public/index.html`）を土台にしています。スマホ幅で読め、OS の設定に合わせてライト／ダークを切り替えます。
+- 解析タグ・外部スクリプト・外部フォントは読み込みません（本文中の外部サイトへのリンクのみ）。
+- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
+
+### アプリ別ページの役割
+
+共通ポリシー（`/privacy/`）には、全アプリに共通して言えることだけを書いています。
+アプリごとに異なる事項（取り扱う情報、利用する外部サービス、課金の有無、データの削除方法）はアプリ別ページに分け、共通ポリシーで「アプリ別ページが優先する」と定めています。
+アプリ別ページの記載は、各アプリのコードで確認できた事実だけです（確認できなかった点は下の要確認一覧へ）。
+
+確認に使ったコード:
+
+| アプリ | リポジトリ・ブランチ | 主に見たところ |
+|---|---|---|
+| 一杯図鑑 | 53_RamenDB `main`（`b2a9cf3`） | `ios/project.yml`（権限文言・依存）、`App/IppaizukanApp.swift`（CloudKit 構成）、`Services/`（位置情報・地図検索・Firestore 同期・Trip Pass・全削除・書き出し）、`Resources/TripPass.storekit` |
+| Gasotrack | 51_Gasotrack `origin/develop` | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift`（送信イベント）、`GeofenceManager.swift`（自宅位置）、`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB）、`DataBackupService.swift` |
+
+### ローカルでの確認
+
+```sh
+python3 -m http.server 8000   # リポジトリのルートで実行
+# http://localhost:8000/ を開く
+```
+
+`file://` で直接開くと、ディレクトリへのリンク（`privacy/` など）が `index.html` に解決されません。確認はローカルサーバー経由で行ってください。
+
+## 統一トークン
+
+未確定の値は `【…】` の形のトークンで置いています。表記は Gasotrack の既存ポリシー（`docs/privacy-policy.md`・`public/index.html`）のプレースホルダと同じなので、同じ置換で両方を埋められます（Gasotrack 側の置換はこのリポジトリの作業範囲外）。
+
+| トークン | 意味 | 置き換える値の形 |
+|---|---|---|
+| `【提供者名】` | 提供者名（日本語） | 屋号など。日本語ページの本文で使用 |
+| `【Provider Name】` | 提供者名（英語） | 英語ページの本文、全ページのヘッダー・フッター・`<title>` で使用 |
+| `【連絡先メールアドレス】` | 公開用の連絡先メール | `support@<ドメイン>`。`mailto:` のリンク先にも入っている |
+| `【Contact Email】` | 同上（英語ページ側） | `【連絡先メールアドレス】` と同じ値 |
+| `【ドメイン】` | サイトのドメイン | `example.app` の形（`https://` やスラッシュは付けない）。各ページの `<link rel="canonical">` で使用 |
+| `【制定日】` | 制定日（日本語） | `2027年1月1日` の形。公開日に合わせる |
+| `【Effective Date】` | 制定日（英語） | `January 1, 2027` の形。`【制定日】` と同じ日付 |
+
+### 出現箇所（ファイルごとの出現回数）
+
+| ファイル | 提供者名 | Provider Name | 連絡先メールアドレス | Contact Email | ドメイン | 制定日 | Effective Date |
+|---|---|---|---|---|---|---|---|
+| `index.html` | 5 | 6 | 2 | 2 | 1 | – | – |
+| `privacy/index.html` | 3 | 5 | 2 | 2 | 1 | 1 | 1 |
+| `privacy/ramenlog/index.html` | 2 | 5 | 2 | 2 | 1 | 1 | 1 |
+| `privacy/gasotrack/index.html` | 2 | 5 | 2 | 2 | 1 | 1 | 1 |
+| `support/index.html` | 2 | 4 | 2 | 2 | 1 | – | – |
+| `terms/index.html` | 3 | 5 | 2 | 2 | 1 | 1 | 1 |
+| **合計** | **17** | **30** | **12** | **12** | **6** | **4** | **4** |
+
+### 置換のしかた
+
+```sh
+# 例（macOS の sed）。値は確定したものに置き換えて実行する
+grep -rl '【' --include='*.html' . | xargs sed -i '' \
+  -e 's/【提供者名】/（確定した提供者名）/g' \
+  -e 's/【Provider Name】/(Provider Name)/g' \
+  -e 's/【連絡先メールアドレス】/support@example.app/g' \
+  -e 's/【Contact Email】/support@example.app/g' \
+  -e 's/【ドメイン】/example.app/g' \
+  -e 's/【制定日】/2027年1月1日/g' \
+  -e 's/【Effective Date】/January 1, 2027/g'
+
+# 置換漏れが無いことを確認する（何も出なければよい）
+grep -rn '【' --include='*.html' .
+```
+
+## 要確認一覧
+
+推測で書かず、ここに残した事項です。
+
+### 全体（公開前の内容確認）
+
+- **文面全体の確認**: 下書きであり、法的な確認を経ていない。特に次の箇所。
+  - プライバシーポリシー 7「国外での取り扱い」: 個人情報保護法上、外国にある第三者への提供に当たる場合に必要な情報提供（移転先の国名・その国の制度など）が足りるか。
+  - プライバシーポリシー 9「開示・訂正・削除などのご請求」: 当方が保有する情報（問い合わせメール、分析データ）への対応手順。
+  - 利用規約 第7条（免責）・第9条（管轄）: 消費者契約法との関係、専属的合意管轄の書き方。
+- **利用規約と Apple 標準 EULA の関係**: 現在の下書きは「Apple の標準 EULA も適用され、規約に無い事項は標準 EULA に従う」としている。App Store Connect で標準 EULA のまま使うか、独自 EULA として登録するかを決める。
+- **提供者名とストア表示名**: App Store Connect の販売者名（個人アカウントでは本名になる可能性）とページの提供者名をどう揃えるか（提供者情報マスター §4）。
+- **特定商取引法に基づく表記**: アプリ内課金のあるアプリで別途の表記が要るかどうか。
+- **アプリ一覧に載せるアプリ**: トップページには、アプリ別ページを作った 2 本だけを載せている。残りは申請準備に合わせて追加する。
+
+### Gasotrack
+
+- **既存ポリシーとの差分**: コードで確認した結果、Gasotrack リポジトリの既存ポリシー（`docs/privacy-policy.md`・`public/index.html`）と次の点が食い違う。こちらのアプリ別ページはコードに合わせて書いた。既存側を直すか、共通サイトへ一本化して既存ページをどう扱うかを決める。
+  1. 燃費データベースの検索では、車種名などの検索語を Firestore へ送っている（既存は「利用者のデータを送信することはありません」）。
+  2. Mixpanel に送るイベントには、燃費の値・充電量・節約額などの数値が付く（既存は例示がイベント名のみ）。
+  3. 自宅付近リマインダーは位置情報の「常に許可」を求めている（既存に記載なし）。
+- **Mixpanel の「匿名」の扱い**: アプリのコードでは氏名等を送っていない（`identify` 等の呼び出しなし、`trackAutomaticEvents: false`）。ただし SDK 既定の端末ごとの識別子や、IP アドレスからの地域推定をどう扱うかは SDK・Mixpanel 側の設定次第で、コードからは確定できない。App Privacy の回答（確定済み）と文面が合っているか確認する。
+- **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/gasotrack/` か `/privacy/` か。
+
+### 一杯図鑑（53_RamenDB）
+
+- **App Privacy「データを収集していない」との整合**: アプリから利用者の記録を外へ送る処理は無い（Firestore は読み取りのみ、分析 SDK 無し）。ただし Firebase SDK（FirebaseCore・FirebaseFirestore）の通信そのものが App Privacy 上の「収集」に当たらないかは確認していない。
+- **英語の名称**: コード上の英語の表示名は `Ramen Pass`（`Resources/InfoPlist.xcstrings`）、申請ステータス一覧では「Ramen Passport」。ストア名が決まったらページの英語表記を揃える。
+- **Trip Pass**: 内容（30 日・自動更新なし）はコード内の StoreKit 設定ファイルによる。App Store Connect の商品は未作成のため、商品の確定後に価格・期間・内容をページと照合する。
+- **App Store Connect に登録する URL**: プライバシーポリシー URL を `/privacy/ramenlog/` にするか `/privacy/` にするか。en-US ロケールぶんも同じ URL（`#en`）でよいか。
+
+### アプリ別ページが未作成のアプリ
+
+差分ページはまだ作っていない。作るときは各アプリのコードで次の点を確認する。
+「コード上の手がかり」はリポジトリを `import` 文などで眺めただけのもので、**未検証**。
+
+| アプリ | 確認すべき点 | コード上の手がかり（未検証） |
+|---|---|---|
+| 52_TotonoiNote | 自動更新サブスク（Guideline 3.1.2(c)）: `ProPaywallView` と設定画面に利用規約・プライバシーポリシーへのリンクを置く。ヘルスケア・位置情報・iCloud・Firestore・通知で何を扱うか。健康効果の表現（Guideline 1.4.1） | StoreKit 設定に月額・年額の自動更新サブスク（年額に無料トライアル）。HealthKit・CoreLocation・MapKit・CloudKit・FirebaseFirestore・CoreMotion・UserNotifications を import。`ProPaywallView` に購入の復元ボタンあり |
+| 61_DriveSpot（`com.wgdev.drivespot`） | 走行中の位置情報の扱い（取得のタイミング、バックグラウンド取得の有無、保存先）。Firebase で何を送受信するか | CoreLocation・MapKit・CoreMotion・CloudKit・FirebaseCore を import。拡張ターゲット（`DriveActivity`）あり |
+| 64_MoshTerm（Iroha Terminal） | 接続先ホスト・認証情報・鍵の保存先と送信先。GPL-3.0 フォークを配布できるか（申請フローの要確認事項） | 今回の `import` 走査では該当なし |
+| 66_PetitCarnet（`com.wgdev.petitcarnet`） | iCloud 共有で他の利用者に見える情報。位置情報・写真の扱い | CloudKit・CoreLocation・MapKit・PhotosUI を import |
+| 68_GrowPace（`com.wgdev.GrowPace`） | ヘルスケアの読み書きの範囲。位置情報の用途 | HealthKit・CloudKit・CoreLocation を import |
+| 23_IPA_SA（SAStudy、`com.wgdev.sastudy`） | 取り扱う情報が端末内で完結するか | Vision を import |
+| 24_IPA_SC（SCStudy） | すべて | ローカルにクローンが無く未確認 |
+| 58_ViolinScoreMK（Bowscore、`com.violinscoremk.bowscore`） | マイク・音声の用途と保存先 | AVFoundation を import |
+| GrowFit・Kakeibo・DriveScope | 申請対象に入るか（提供者情報マスターの Bundle ID 一覧にはあるが、申請ステータス一覧には無い） | — |
+
+## 公開までの残り手順
+
+1. **ドメインを確定・取得する**（提供者情報マスター §2）。
+2. **`support@<ドメイン>` でメールを受信できるようにする。**
+3. **提供者名（日本語・英語）を確定し、[トークンを置換する](#置換のしかた)。** 制定日は公開日に合わせる。置換後に `grep -rn '【' --include='*.html' .` で漏れが無いことを確かめる。
+4. **[要確認一覧](#要確認一覧) を片付け、文面の内容確認を終える。**
+5. **GitHub Pages を有効にする**（リポジトリの Settings → Pages で、`main` ブランチの `/`（root）を公開元にする）。
+6. **カスタムドメインを設定する**（Settings → Pages の Custom domain にドメインを入れ、DNS に GitHub Pages 向けのレコードを登録し、証明書の発行後に「Enforce HTTPS」をオンにする）。
+7. 公開された URL をブラウザで開いて確認し、各アプリ（アプリ内のリンク）と App Store Connect（プライバシーポリシー URL・サポート URL・必要なら利用規約）に反映する。
