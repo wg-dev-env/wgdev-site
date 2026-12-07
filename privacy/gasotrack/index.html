@@ -40,22 +40,35 @@
     <h3>2. 取り扱う情報</h3>
 
     <h4>(1) 利用者が入力する記録データ</h4>
-    <p>車両情報、給油・充電記録、走行距離、費用、メモ、目標燃費・電費などの入力データは、<strong>利用者の端末内、および利用者ご自身の Apple iCloud（CloudKit のプライベートデータベース）に保存・同期</strong>されます。<strong>当方のサーバーには送信されず、当方がその内容を閲覧・取得することはできません。</strong>Apple Watch アプリとの間では、ペアリングされた iPhone と Apple Watch の間でデータをやり取りします。</p>
-    <ul><li>目的: 記録・集計・グラフ表示、ウィジェット・Apple Watch での表示、複数端末間の同期のため</li></ul>
+    <p>車両情報、給油・充電記録、走行距離、費用、メモ、目標燃費・電費などの入力データは、<strong>利用者の端末内、および利用者ご自身の Apple iCloud（CloudKit のプライベートデータベース）に保存・同期</strong>されます。<strong>記録データそのものは当方のサーバーには送信されず、当方がその内容を閲覧・取得することはできません。</strong>Apple Watch アプリとの間では、ペアリングされた iPhone と Apple Watch の間でデータをやり取りします（外部のサーバーは経由しません）。</p>
+    <p>ただし、次の 2 点は端末の外へ送信されます。</p>
+    <ul>
+      <li><strong>車名の検索</strong>: 車両の登録・編集画面の「車名」欄に入力すると、カタログ燃費の候補を表示するために、<strong>入力中の文字列が検索語として自動で</strong>（検索ボタンを押さなくても）下記 3 の燃費データベース（Google Cloud Firestore）へ送信されます。候補から車種や年式を選んだ場合は、選んだ車種名と年式も送信します。</li>
+      <li><strong>記録から算出した値</strong>: 給油ごとの燃費の値、充電量、節約額などは、下記 2(2) の利用状況データとして Mixpanel へ送信され、当方が閲覧できます。</li>
+    </ul>
+    <ul><li>目的: 記録・集計・グラフ表示、ウィジェット・Apple Watch での表示、複数端末間の同期、カタログ燃費の候補表示のため</li></ul>
 
     <h4>(2) 利用状況データ（分析サービス Mixpanel）</h4>
-    <p>本アプリは、機能改善のため、分析サービス <strong>Mixpanel</strong> を利用して、アプリ内の操作イベント（例: アプリの初回起動、車両の登録、給油・充電記録の作成、CSV 出力、グラフ期間の切り替え、通知設定の切り替え）と、それに付随する値（例: 燃料の種類、満タン給油かどうか、燃費の値、充電量）を送信します。<strong>氏名・メールアドレス・連絡先など、利用者を直接特定する情報は送信しません。</strong></p>
+    <p>本アプリは、機能改善のため、分析サービス <strong>Mixpanel</strong> へ次の情報を送信します。</p>
+    <ul>
+      <li>アプリ内の操作イベント（例: アプリの初回起動、車両の登録、給油・充電記録の作成、CSV 出力、統計画面の表示、グラフ期間の切り替え、通知設定の切り替え、月次サマリーの表示、達成カードの作成・共有）</li>
+      <li>イベントに付随する値（例: 燃料の種類、費用の入力の有無、満タン給油かどうか、その給油について算出した燃費の値、充電量、算出した節約額）</li>
+      <li>端末とアプリの情報（端末の機種、OS の種類とバージョン、アプリのバージョン、画面サイズ、通信の種類、通信事業者名）と、イベントの日時</li>
+      <li>アプリのインストールごとに自動で作られるランダムな識別子（アプリを削除すると失われ、再インストールすると新しい値になります）</li>
+    </ul>
+    <p><strong>氏名・メールアドレス・連絡先など利用者を直接特定する情報、車名、メーカー名、走行距離、給油量、支払金額、メモ、ガソリンスタンド名、自宅の位置は送信しません。</strong>当方は、上記の識別子を、利用者個人を特定する情報と結びつけません。また、本アプリは、Mixpanel が通信時の IP アドレスから利用者のおおよその地域を推定しないよう設定しています。</p>
+    <p>設定画面の「利用状況の送信」をオフにすると、それ以後の Mixpanel への送信を止められます。</p>
     <ul>
       <li>目的: 不具合の把握、機能改善、利用傾向の分析のため</li>
-      <li>本アプリは広告目的のトラッキングを行いません。</li>
+      <li>本アプリは広告目的のトラッキングを行わず、広告識別子（IDFA）も取得しません。</li>
     </ul>
 
     <h4>(3) 位置情報</h4>
-    <p>本アプリの「自宅付近での充電リマインダー」機能を利用する場合に限り、位置情報を利用します。この機能では、利用者が設定した自宅の位置を<strong>端末内にのみ保存</strong>し、自宅付近に到着したかどうかを OS の機能で判定します（アプリを開いていないときも判定できるよう、位置情報の「常に許可」を求めます）。位置情報は<strong>当方や第三者のサーバーに送信されません</strong>。この機能の利用は任意で、許可しない場合や後から設定アプリで許可を取り消した場合でも、この機能以外は通常どおりご利用いただけます。</p>
-    <ul><li>目的: 自宅付近に到着した際に、充電・給油の記録忘れを防ぐ通知を出すため</li></ul>
+    <p>本アプリの「自宅付近での充電リマインダー」機能を利用する場合に限り、位置情報を利用します。EV 設定画面で「現在地を自宅として登録」を選ぶと、その時点の現在地を自宅の位置として<strong>端末内にのみ保存</strong>します。位置情報の許可は「App の使用中は許可」で足ります。本アプリが現在地を取得するのは自宅を登録するときの 1 回だけで、自宅付近への到着の判定と通知の表示は OS が行います。位置情報は<strong>当方や第三者のサーバーに送信されません</strong>（上記 2(2) の利用状況データにも含めません）。自宅の位置は、EV 設定画面の「自宅の位置を削除」でいつでも削除できます。この機能の利用は任意で、許可しない場合や後から設定アプリで許可を取り消した場合でも、この機能以外は通常どおりご利用いただけます。</p>
+    <ul><li>目的: 自宅付近に到着した際に、充電の記録忘れを防ぐ通知を表示するため</li></ul>
 
     <h4>(4) 通知</h4>
-    <p>本アプリは、自宅付近でのリマインダーや月次サマリーのために、端末内で作成する通知（ローカル通知）を利用します。通知の可否は端末の設定でいつでも変更できます。</p>
+    <p>本アプリは、自宅付近での充電リマインダーや月次サマリーのために、端末内で作成する通知（ローカル通知）を利用します。通知の可否は端末の設定でいつでも変更できます。このほか、iCloud の同期のために、Apple を通じて画面に表示されない通知を受け取ることがあります。</p>
 
     <h3>3. 外部サービス</h3>
     <div class="table-scroll">
@@ -63,8 +76,8 @@
       <thead><tr><th>サービス</th><th>用途</th><th>情報の流れ</th></tr></thead>
       <tbody>
         <tr><td data-label="サービス">Apple iCloud / CloudKit</td><td data-label="用途">記録データの保存・端末間同期</td><td data-label="情報の流れ">利用者自身の iCloud に保存（当方はアクセスできません）</td></tr>
-        <tr><td data-label="サービス">Mixpanel</td><td data-label="用途">利用状況の分析</td><td data-label="情報の流れ">上記 2(2) の操作イベントと付随する値を送信</td></tr>
-        <tr><td data-label="サービス">Google Cloud Firestore（当方が用意する燃費・ガソリンスタンド情報のデータベース）</td><td data-label="用途">カタログ燃費・スタンド情報の参照（読み取り専用）</td><td data-label="情報の流れ">車種名などの検索条件を送って該当データを受け取ります。利用者の記録データは送信しません。通信に伴い、IP アドレスなどの通信上の情報は Google のサーバーで処理されます</td></tr>
+        <tr><td data-label="サービス">Mixpanel</td><td data-label="用途">利用状況の分析</td><td data-label="情報の流れ">上記 2(2) の情報を送信（設定画面の「利用状況の送信」で停止できます）。通信に伴い、IP アドレスなどの通信上の情報は Mixpanel のサーバーで処理されます</td></tr>
+        <tr><td data-label="サービス">Google Cloud Firestore（当方が用意する燃費・ガソリンスタンド情報のデータベース）</td><td data-label="用途">カタログ燃費・スタンド情報の参照（読み取り専用）</td><td data-label="情報の流れ">燃費データ: 「車名」欄に入力中の文字列と、候補から選んだ車種名・年式を検索条件として送信し、該当するデータを受け取ります。スタンド情報: 一覧を受け取るだけで、検索語は送信しません（絞り込みは端末内で行います）。いずれの場合も、利用者の記録データや、利用者・端末を識別する情報は送信しません。通信に伴い、IP アドレスなどの通信上の情報は Google のサーバーで処理されます</td></tr>
       </tbody>
     </table>
     </div>
@@ -73,7 +86,7 @@
       <li>Apple のプライバシーポリシー: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
       <li>Google のプライバシーポリシー: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
     </ul>
-    <p>Mixpanel・Apple・Google のサーバーは日本国外に所在する場合があり、上記 2(2) の利用状況データなどが国外で取り扱われることがあります。</p>
+    <p>Mixpanel・Apple・Google のサーバーは日本国外に所在する場合があり、上記 2(2) の利用状況データや、燃費データベースへ送る検索条件などが国外で取り扱われることがあります。</p>
 
     <h3>4. アプリ内課金</h3>
     <p>本アプリには、アプリ内課金はありません。</p>
@@ -81,9 +94,9 @@
     <h3>5. データの保存期間と削除</h3>
     <ul>
       <li><strong>記録データ（端末内・iCloud 内）</strong>: 本アプリ内で個々の記録・車両を削除できます。本アプリを削除し、端末の設定アプリで iCloud 上の本アプリのデータを削除することで、記録データを消去できます。</li>
-      <li><strong>自宅の位置（端末内）</strong>: 本アプリを削除すると消去されます。</li>
-      <li><strong>利用状況データ（Mixpanel 内）</strong>: Mixpanel の保存期間に従って削除されます。</li>
-      <li>記録データは、利用者の操作でファイル（CSV・バックアップ）に書き出すことができます。書き出したファイルの保存先・共有先は利用者が選びます。</li>
+      <li><strong>自宅の位置（端末内）</strong>: EV 設定画面の「自宅の位置を削除」で消去できます。本アプリを削除した場合も消去されます。</li>
+      <li><strong>利用状況データ（Mixpanel 内）</strong>: Mixpanel の保存期間に従って削除されます。当方は利用者個人を特定する情報を持たないため、特定の利用者のデータだけを取り出して削除することは原則としてできません。以後の送信は、設定画面の「利用状況の送信」をオフにすることで止められます。</li>
+      <li>記録データは、利用者の操作でファイル（CSV・バックアップ）に書き出すことができます。また、記録をもとにした達成カードの画像を、利用者の操作で共有できます。書き出したファイルや画像の保存先・共有先は利用者が選びます。</li>
     </ul>
 
     <h3>6. お問い合わせ</h3>
@@ -107,22 +120,35 @@
     <h3>2. Information We Handle</h3>
 
     <h4>(1) Records you enter</h4>
-    <p>Vehicle information, fueling/charging records, mileage, costs, notes, and efficiency targets are <strong>stored on your device and synced through your own Apple iCloud (CloudKit private database)</strong>. <strong>They are not sent to our servers, and we cannot view or retrieve them.</strong> The Apple Watch app exchanges data directly between your paired iPhone and Apple Watch.</p>
-    <ul><li>Purpose: to store, summarize, and chart your records, show them in widgets and on Apple Watch, and sync them across your devices.</li></ul>
+    <p>Vehicle information, fueling/charging records, mileage, costs, notes, and efficiency targets are <strong>stored on your device and synced through your own Apple iCloud (CloudKit private database)</strong>. <strong>The records themselves are not sent to our servers, and we cannot view or retrieve them.</strong> The Apple Watch app exchanges data directly between your paired iPhone and Apple Watch (no external server is involved).</p>
+    <p>However, the following two kinds of information do leave your device:</p>
+    <ul>
+      <li><strong>Vehicle name search</strong>: When you type in the vehicle name field on the vehicle registration or edit screen, <strong>the text you are typing is sent automatically as a search term</strong> (without pressing a search button) to the fuel-economy database (Google Cloud Firestore) described in Section 3, so that the App can suggest catalog fuel-economy data. If you pick a model or model year from the suggestions, the selected model name and model year are also sent.</li>
+      <li><strong>Values calculated from your records</strong>: The fuel-economy value for each fill, charge amount, savings, and similar values are sent to Mixpanel as part of the usage data described in 2(2), and we can view them.</li>
+    </ul>
+    <ul><li>Purpose: to store, summarize, and chart your records, show them in widgets and on Apple Watch, sync them across your devices, and suggest catalog fuel-economy data.</li></ul>
 
     <h4>(2) Usage data (Mixpanel analytics)</h4>
-    <p>To improve the App, we use the analytics service <strong>Mixpanel</strong> to send in-app interaction events (e.g., first launch, registering a vehicle, creating a fueling or charging record, exporting CSV, switching chart periods, toggling notification settings) together with related values (e.g., fuel type, whether it was a full-tank fill, fuel-economy value, charge amount). <strong>We do not send directly identifying information such as your name, email address, or contacts.</strong></p>
+    <p>To improve the App, we send the following information to the analytics service <strong>Mixpanel</strong>:</p>
+    <ul>
+      <li>In-app interaction events (e.g., first launch, registering a vehicle, creating a fueling or charging record, exporting CSV, opening statistics, switching chart periods, toggling notification settings, opening a monthly summary, creating or sharing an achievement card)</li>
+      <li>Values attached to those events (e.g., fuel type, whether a cost was entered, whether it was a full-tank fill, the fuel-economy value calculated for that fill, charge amount, calculated savings)</li>
+      <li>Device and app information (device model, OS name and version, app version, screen size, connection type, carrier name) and the time of each event</li>
+      <li>A random identifier generated automatically for each installation of the App (it is lost when you delete the App, and a new one is created if you reinstall)</li>
+    </ul>
+    <p><strong>We do not send directly identifying information such as your name, email address, or contacts, nor vehicle names, manufacturer names, mileage, fuel volume, amounts paid, notes, gas-station names, or your home location.</strong> We do not link the identifier above to information that identifies you personally. The App is also configured so that Mixpanel does not estimate your approximate region from the IP address of the connection.</p>
+    <p>You can stop further sending to Mixpanel by turning off "Share usage data" in the App's Settings screen.</p>
     <ul>
       <li>Purpose: to detect issues, improve features, and understand usage trends.</li>
-      <li>The App does not track you for advertising purposes.</li>
+      <li>The App does not track you for advertising purposes and does not obtain the advertising identifier (IDFA).</li>
     </ul>
 
     <h4>(3) Location</h4>
-    <p>Location is used only if you enable the "charging reminder near home" feature. The home location you set is <strong>stored only on your device</strong>, and the OS determines whether you have arrived near home (the App asks for "Always" location permission so this works when the App is not open). Location is <strong>never sent to our servers or to any third party.</strong> This feature is optional; declining the permission, or revoking it later in Settings, does not affect other functionality.</p>
-    <ul><li>Purpose: to remind you to record charging or fueling when you arrive near home.</li></ul>
+    <p>Location is used only if you use the "charging reminder near home" feature. When you choose to set your current location as home on the EV settings screen, your location at that moment is <strong>stored only on your device</strong> as your home location. "Allow While Using App" permission is sufficient. The App reads your location only once, when you register your home; detecting your arrival near home and showing the notification are handled by the OS. Location is <strong>never sent to our servers or to any third party</strong> (and is not included in the usage data described in 2(2)). You can delete your home location at any time on the EV settings screen. This feature is optional; declining the permission, or revoking it later in Settings, does not affect other functionality.</p>
+    <ul><li>Purpose: to remind you to record charging when you arrive near home.</li></ul>
 
     <h4>(4) Notifications</h4>
-    <p>The App uses notifications created on your device (local notifications) for the near-home reminder and monthly summaries. You can change notification permissions at any time in Settings.</p>
+    <p>The App uses notifications created on your device (local notifications) for the near-home charging reminder and monthly summaries. You can change notification permissions at any time in Settings. In addition, the App may receive notifications that are not shown on screen, via Apple, to keep iCloud sync up to date.</p>
 
     <h3>3. Third-Party Services</h3>
     <div class="table-scroll">
@@ -130,8 +156,8 @@
       <thead><tr><th>Service</th><th>Purpose</th><th>Data flow</th></tr></thead>
       <tbody>
         <tr><td data-label="Service">Apple iCloud / CloudKit</td><td data-label="Purpose">Store and sync your records</td><td data-label="Data flow">Stored in your own iCloud (we have no access)</td></tr>
-        <tr><td data-label="Service">Mixpanel</td><td data-label="Purpose">Usage analytics</td><td data-label="Data flow">The interaction events and related values described in 2(2) are sent</td></tr>
-        <tr><td data-label="Service">Google Cloud Firestore (our database of fuel-economy and gas-station information)</td><td data-label="Purpose">Read-only reference of catalog fuel economy and station information</td><td data-label="Data flow">Search terms such as a vehicle model name are sent and matching data is returned. Your records are not sent. Network information such as your IP address is processed by Google's servers as part of the connection</td></tr>
+        <tr><td data-label="Service">Mixpanel</td><td data-label="Purpose">Usage analytics</td><td data-label="Data flow">The information described in 2(2) is sent (you can stop this with "Share usage data" in Settings). Network information such as your IP address is processed by Mixpanel's servers as part of the connection</td></tr>
+        <tr><td data-label="Service">Google Cloud Firestore (our database of fuel-economy and gas-station information)</td><td data-label="Purpose">Read-only reference of catalog fuel economy and station information</td><td data-label="Data flow">Fuel-economy data: the text you are typing in the vehicle name field, and the model name and model year you pick from the suggestions, are sent as search conditions and matching data is returned. Station information: the App only downloads the list and does not send your search terms (filtering happens on your device). In neither case are your records or any user or device identifier sent. Network information such as your IP address is processed by Google's servers as part of the connection</td></tr>
       </tbody>
     </table>
     </div>
@@ -140,7 +166,7 @@
       <li>Apple privacy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
       <li>Google privacy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
     </ul>
-    <p>Mixpanel, Apple, and Google servers may be located outside your country or Japan, and the usage data described in 2(2) and other information may be processed abroad.</p>
+    <p>Mixpanel, Apple, and Google servers may be located outside your country or Japan, and the usage data described in 2(2), the search conditions sent to the fuel-economy database, and other information may be processed abroad.</p>
 
     <h3>4. In-App Purchases</h3>
     <p>The App has no in-app purchases.</p>
@@ -148,9 +174,9 @@
     <h3>5. Retention and Deletion</h3>
     <ul>
       <li><strong>Records (on your device and in iCloud)</strong>: You can delete individual records and vehicles in the App. Deleting the App and removing its data from iCloud in the Settings app erases your records.</li>
-      <li><strong>Home location (on your device)</strong>: Erased when you delete the App.</li>
-      <li><strong>Usage data (in Mixpanel)</strong>: Deleted according to Mixpanel's retention period.</li>
-      <li>You can export your records to a file (CSV or backup). You choose where exported files are saved or shared.</li>
+      <li><strong>Home location (on your device)</strong>: You can erase it on the EV settings screen. It is also erased when you delete the App.</li>
+      <li><strong>Usage data (in Mixpanel)</strong>: Deleted according to Mixpanel's retention period. Because we hold no information that identifies you personally, we are generally unable to single out and delete the data of a particular user. You can stop further sending by turning off "Share usage data" in Settings.</li>
+      <li>You can export your records to a file (CSV or backup), and you can share achievement card images based on your records. You choose where exported files and images are saved or shared.</li>
     </ul>
 
     <h3>6. Contact</h3>
