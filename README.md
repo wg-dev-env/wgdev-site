@@ -16,6 +16,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 /privacy/               privacy/index.html           共通プライバシーポリシー
 /privacy/ramenlog/      privacy/ramenlog/index.html  一杯図鑑のアプリ別ページ（差分）
 /privacy/gasotrack/     privacy/gasotrack/index.html Gasotrack のアプリ別ページ（差分）
+/privacy/moshterm/      privacy/moshterm/index.html  Iroha Terminal のアプリ別ページ（差分）
 /support/               support/index.html           共通サポート（問い合わせ方法・FAQ）
 /terms/                 terms/index.html             利用規約（アプリ内課金・自動更新サブスクの条件を含む）
                         assets/style.css             全ページ共通のスタイル
@@ -26,7 +27,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 - サイト内リンクはすべて相対パスです。ドメインが決まる前でもローカルで確認でき、ドメイン確定後もそのまま動きます。
 - 体裁は Gasotrack の既存ポリシーページ（`public/index.html`）を土台にしています。スマホ幅で読め、OS の設定に合わせてライト／ダークを切り替えます。
 - 解析タグ・外部スクリプト・外部フォントは読み込みません（本文中の外部サイトへのリンクのみ）。
-- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
+- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
 
 ### アプリ別ページの役割
 
@@ -34,6 +35,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 アプリごとに異なる事項（取り扱う情報、利用する外部サービス、課金の有無、データの削除方法）はアプリ別ページに分け、共通ポリシーで「アプリ別ページが優先する」と定めています。
 アプリ別ページの記載は、各アプリのコードで確認できた事実だけです（確認できなかった点は下の要確認一覧へ）。
 ただし Gasotrack のページは、決定済みのアプリ側の改修（下の要確認一覧の Gasotrack の項）が出荷された後の状態を書いています。
+Iroha Terminal のページも、課金と RevenueCat を残すという決定に沿って、アプリ内課金を提供している状態を書いています（下の要確認一覧の Iroha Terminal の項）。
 
 確認に使ったコード:
 
@@ -41,6 +43,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 |---|---|---|
 | 一杯図鑑 | 53_RamenDB `main`（`b2a9cf3`） | `ios/project.yml`（権限文言・依存）、`App/IppaizukanApp.swift`（CloudKit 構成）、`Services/`（位置情報・地図検索・Firestore 同期・Trip Pass・全削除・書き出し）、`Resources/TripPass.storekit` |
 | Gasotrack | 51_Gasotrack `origin/develop`（`15488ab`） | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift` と呼び出し元（送信イベントと付く値）、`GeofenceManager.swift`・`EVSettingsView.swift`（自宅位置）、`VehicleFormView.swift`・`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB への検索）、`DataBackupService.swift`、mixpanel-swift 6.4.1 のソース（自動で付く項目） |
+| Iroha Terminal | 64_MoshTerm/blink `moshterm`（`50f0a546`） | `Blink/Info.plist`（権限文言）、`Blink/AppDelegate.m`・`Blink/Subscriptions/`（RevenueCat の初期化・購入・復元）、`Blink/GeoManager.m`・`Blink/Commands/geo.m`（位置情報）、`BlinkConfig/`（接続先・鍵の保存先）、`Blink/Custom/Diagnostics/`（診断記録）、purchases-ios 5.95.0 のソース（`HTTPClient.swift` の送信ヘッダ）。ほかは調査報告書 `apps-privacy-audit-s1` の Iroha Terminal の節による |
 
 ### ローカルでの確認
 
@@ -73,9 +76,10 @@ python3 -m http.server 8000   # リポジトリのルートで実行
 | `privacy/index.html` | 3 | 5 | 2 | 2 | 1 | 1 | 1 |
 | `privacy/ramenlog/index.html` | 2 | 5 | 2 | 2 | 1 | 1 | 1 |
 | `privacy/gasotrack/index.html` | 2 | 5 | 2 | 2 | 1 | 1 | 1 |
+| `privacy/moshterm/index.html` | 2 | 5 | 2 | 2 | 1 | 1 | 1 |
 | `support/index.html` | 2 | 4 | 2 | 2 | 1 | – | – |
 | `terms/index.html` | 3 | 5 | 2 | 2 | 1 | 1 | 1 |
-| **合計** | **17** | **30** | **12** | **12** | **6** | **4** | **4** |
+| **合計** | **19** | **35** | **14** | **14** | **7** | **5** | **5** |
 
 ### 置換のしかた
 
@@ -107,7 +111,7 @@ grep -rn '【' --include='*.html' .
 - **利用規約と Apple 標準 EULA の関係**: 現在の下書きは「Apple の標準 EULA も適用され、規約に無い事項は標準 EULA に従う」としている。App Store Connect で標準 EULA のまま使うか、独自 EULA として登録するかを決める。
 - **提供者名とストア表示名**: App Store Connect の販売者名（個人アカウントでは本名になる可能性）とページの提供者名をどう揃えるか（提供者情報マスター §4）。
 - **特定商取引法に基づく表記**: アプリ内課金のあるアプリで別途の表記が要るかどうか。
-- **アプリ一覧に載せるアプリ**: トップページには、アプリ別ページを作った 2 本だけを載せている。残りは申請準備に合わせて追加する。
+- **アプリ一覧に載せるアプリ**: トップページには、アプリ別ページを作った 3 本だけを載せている。残りは申請準備に合わせて追加する。
 
 ### Gasotrack
 
@@ -134,6 +138,35 @@ grep -rn '【' --include='*.html' .
 - **Trip Pass**: 内容（30 日・自動更新なし）はコード内の StoreKit 設定ファイルによる。App Store Connect の商品は未作成のため、商品の確定後に価格・期間・内容をページと照合する。
 - **App Store Connect に登録する URL**: プライバシーポリシー URL を `/privacy/ramenlog/` にするか `/privacy/` にするか。en-US ロケールぶんも同じ URL（`#en`）でよいか。
 
+### Iroha Terminal（64_MoshTerm）
+
+アプリ本体は Blink Shell（GPL-3.0）のフォーク `64_MoshTerm/blink` の `moshterm` ブランチにある。調査報告書の判断事項 3 に対し、課金と RevenueCat は残す方針になった。ページはその方針で、アプリ内課金を提供し RevenueCat で購入状況を確認している状態を書いている。共通ポリシー 3(4) は「端末上で確認」をやめ、課金管理サービスを使う場合はアプリ別ページに書く、という形に直した。
+
+ページに書かずに残した事項（未確認）:
+
+- **課金の商品構成**: 検討中のため、ページには商品名・価格・期間・サブスクかどうかを書いていない（「購入前に表示する」とだけ書いた）。いまコードにある商品 ID は Blink 本家のもの（`Blink/Subscriptions/EntitlementsManager.swift:40-44`）で、Iroha Terminal の商品ではない。商品が決まったら、ページ 4 と利用規約 第3条を照合する。
+- **RevenueCat への送信内容の版依存**: 送信する端末・アプリの情報と IDFV（`X-Apple-Device-Identifier` ヘッダ）は、ローカルの `Package.resolved`（git 管理外）が指す purchases-ios 5.95.0 のソースで確認した。リリースビルドで使う版は未確認（`Package.resolved` が管理されておらず、指定は「5.0.0 以上の 5.x」）。版を上げたら照合する。
+- **RevenueCat の API キー**: `developer_setup.xcconfig`（git 管理外・未読）に `REVCAT_PUBKEY` が入っているか、空の場合に通信が起きるかは未確認。実機で RevenueCat の debug ログを見て確かめる。
+- **RevenueCat 側の保持**: 購入履歴・IDFV の保持期間、RevenueCat のダッシュボードで他サービスへの連携（Integrations）を有効にしていないか。連携を有効にするとページと App Privacy の回答の変更が要る。
+- **`whatsnew` コマンド**: RevenueCat の匿名 ID（`pid`）を付けて `WHATS_NEW_GITHUB_URL`（xcconfig で指定、実際の値は未確認）へリクエストする（`Blink/WhatsNew/Models.swift:76-94`）。ページには書いていない。リリース版で使えるなら、送信をやめるかページに足す。
+- **Blink Build の画面**（`api.blink.build` へメール・RevenueCat の ID を送り、`Purchases.logIn` で独自の利用者 ID を設定する。`Blink/BuildApi.swift`）: 通常は到達しないと推定（未確認）。到達しうると App Privacy で User ID・連絡先・「紐づく」の申告が要るため、ページは「到達しない」前提で書いた。コードから外すのが前提。
+- **接続先を削除したときのパスワード**: キーチェーンのパスワードを消すコードが無く、残ると推定（報告書 §6）。ページはキーチェーンの一般的な注意だけ書いた。
+- **Mac での配布**: Mac Catalyst が有効（`SUPPORTS_MACCATALYST = YES`）。Mac でも配るなら、共通ポリシーの対象範囲（iOS / iPadOS / watchOS）とページの「iOS / iPadOS」に macOS を足す。配らないなら App Store Connect で Mac の提供を外す。
+- **Blink 由来であることの記載**: GPL-3.0 のフォークであることとソースの公開先は、ページに書いていない。配布できるかの確認（申請フローの要確認事項）とあわせて決める。
+- **App Privacy の回答**: 回答案はリポジトリ外（Firstmate のタスク資料 `iroha-billing-privacy-followup/app-privacy-answers.md`）にまとめた。要旨は「購入履歴（Purchases → Purchase History、目的は App Functionality と Analytics）と、RevenueCat に送られる IDFV（Identifiers → Device ID、目的は App Functionality）を申告し、どちらもユーザーに紐づけない・トラッキングなし」。Device ID は RevenueCat の案内では不要とされているが、SDK が毎回送っており保持の有無が確かめられないため申告する案にした。App Store Connect への入力は未。
+- **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/moshterm/` か `/privacy/` か。
+
+アプリ側で別途必要な対応（このリポジトリでは直さない）:
+
+- 設定の「Privacy Policy」「Terms of Use」の行き先が Blink 本家（`blink.sh/pp`・`blink.sh/blink-gpl`）のまま（`PurchasesUserModel.swift:413-418`、`Settings/SettingsView.swift:217-228`）。このサイトの URL へ替える（審査ガイドライン 5.1.1(i)）。課金画面にも規約・ポリシーへのリンクを置く。
+- `PrivacyInfo.xcprivacy` が無い。UserDefaults・ファイルの日時・起動からの経過時間・入力モードの各 API の理由と、収集するデータ（購入履歴）を宣言する。RevenueCat の SDK は自身のマニフェストで購入履歴（目的 App Functionality・紐づけなし・トラッキングなし）を宣言している。
+- Blink の課金 UI・商品 ID・設定の「Subscription / TestFlight Plan」表示・Blink+ のペイウォール（`SceneDelegate.swift:104-145`）を、Iroha Terminal の課金に置き換える。
+- 利用者に見える「Blink」の表記（用途説明文、`support@blink.sh`、Blink の Discord・GitHub などへのリンク）を直す。
+- 使っていない用途説明文（Apple Music・Bluetooth・Siri）と背景モード（`remote-notification`・`fetch`）、Blink 本家の iCloud コンテナ（`iCloud.sh.blink.blinkshell`）の宣言を外す。
+- `NSLocalNetworkUsageDescription` を足し、用途説明文を日本語で具体的にする（特に位置情報のバックグラウンド取得）。
+- RevenueCat のログ出力が `Purchases.logLevel = .debug` のまま（`Blink/Subscriptions/Purchases.swift:81`）。リリース版では下げる。
+- 上の `whatsnew` と Blink Build の扱い。
+
 ### アプリ別ページが未作成のアプリ
 
 差分ページはまだ作っていない。作るときは各アプリのコードで次の点を確認する。
@@ -143,7 +176,6 @@ grep -rn '【' --include='*.html' .
 |---|---|---|
 | 52_TotonoiNote | 自動更新サブスク（Guideline 3.1.2(c)）: `ProPaywallView` と設定画面に利用規約・プライバシーポリシーへのリンクを置く。ヘルスケア・位置情報・iCloud・Firestore・通知で何を扱うか。健康効果の表現（Guideline 1.4.1） | StoreKit 設定に月額・年額の自動更新サブスク（年額に無料トライアル）。HealthKit・CoreLocation・MapKit・CloudKit・FirebaseFirestore・CoreMotion・UserNotifications を import。`ProPaywallView` に購入の復元ボタンあり |
 | 61_DriveSpot（`com.wgdev.drivespot`） | 走行中の位置情報の扱い（取得のタイミング、バックグラウンド取得の有無、保存先）。Firebase で何を送受信するか | CoreLocation・MapKit・CoreMotion・CloudKit・FirebaseCore を import。拡張ターゲット（`DriveActivity`）あり |
-| 64_MoshTerm（Iroha Terminal） | 接続先ホスト・認証情報・鍵の保存先と送信先。GPL-3.0 フォークを配布できるか（申請フローの要確認事項） | 今回の `import` 走査では該当なし |
 | 66_PetitCarnet（`com.wgdev.petitcarnet`） | iCloud 共有で他の利用者に見える情報。位置情報・写真の扱い | CloudKit・CoreLocation・MapKit・PhotosUI を import |
 | 68_GrowPace（`com.wgdev.GrowPace`） | ヘルスケアの読み書きの範囲。位置情報の用途 | HealthKit・CloudKit・CoreLocation を import |
 | 23_IPA_SA（SAStudy、`com.wgdev.sastudy`） | 取り扱う情報が端末内で完結するか | Vision を import |

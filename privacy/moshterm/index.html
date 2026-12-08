@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iroha Terminal プライバシーポリシー（アプリ別） / Privacy — 【Provider Name】</title>
+<meta name="description" content="Iroha Terminal における情報の取り扱い（共通プライバシーポリシーのアプリ別ページ）。">
+<link rel="canonical" href="https://【ドメイン】/privacy/moshterm/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../">【Provider Name】</a>
+    <nav class="site-nav" aria-label="サイト内 / Site">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Privacy</a>
+      <a href="../../support/">Support</a>
+      <a href="../../terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="breadcrumb"><a href="../">プライバシーポリシー / Privacy Policy</a> › Iroha Terminal</p>
+  <h1>Iroha Terminal プライバシーポリシー（アプリ別） / Iroha Terminal App-Specific Privacy Details</h1>
+  <p class="lang-nav"><a href="#ja">日本語</a> ・ <a href="#en">English</a></p>
+
+  <!-- 日本語 -->
+  <section id="ja">
+    <p class="date">制定日: 【制定日】</p>
+
+    <p>このページは、【提供者名】（以下「当方」といいます）の<a href="../">共通プライバシーポリシー</a>のうち、iOS / iPadOS アプリケーション「Iroha Terminal」（以下「本アプリ」といいます）に固有の事項を定めるものです。ここに記載のない事項は、共通プライバシーポリシーに従います。</p>
+
+    <h3>1. 概要</h3>
+    <p>本アプリは、利用者が指定するサーバーへ SSH・Mosh で接続するためのターミナルアプリです。<strong>本アプリはユーザー登録（アカウント作成）を必要とせず、当方は接続先・認証情報・ターミナルでの入力内容を受け取るサーバーを持っていません。</strong>本アプリが当方以外の第三者のサービスと通信するのは、下記 3 に記載する場合です。</p>
+
+    <h3>2. 取り扱う情報</h3>
+
+    <h4>(1) 接続先と認証情報</h4>
+    <p>接続先の情報（別名、ホスト名、ポート番号、ユーザー名、使用する鍵、接続の設定など）は、<strong>利用者の端末内</strong>に保存されます。接続先のパスワードと秘密鍵は、端末のキーチェーンに保存され、<strong>iCloud キーチェーンなどで他の端末と同期されません</strong>。接続先の一覧も、iCloud などで同期されません。</p>
+    <p>パスワード・鍵などの認証情報は、利用者が接続を始めたときに、<strong>その接続先のサーバーへの認証のためだけに</strong>使われます。<strong>当方や、接続先以外の第三者へ送信されることはありません。</strong></p>
+    <ul><li>目的: 利用者が指定したサーバーへ接続するため</li></ul>
+
+    <h4>(2) ターミナルでの入力と接続先とのやり取り</h4>
+    <p>接続中にターミナルで入力した文字・コマンド、SFTP で選んだファイルなどは、<strong>利用者が接続したサーバーへ送信されます</strong>。これらは接続先のサーバーの管理者のもとで取り扱われ、当方は受け取りません。</p>
+
+    <h4>(3) 端末内に保存されるその他の情報</h4>
+    <p>次の情報は端末内に保存され、本アプリが当方や第三者へ送信することはありません。</p>
+    <ul>
+      <li>接続先のホスト鍵の記録（known_hosts など）、SSH の設定ファイル、シェルの履歴</li>
+      <li>セッションを再開するためのデータ、コマンドの登録内容、スニペット</li>
+      <li>かな漢字変換の学習データ（変換は端末内で行います）</li>
+      <li>本アプリが異常終了・応答停止したときの記録（最大 20 件）。利用者が診断画面から共有を選んだ場合に限り、利用者が選んだ共有先へ書き出されます。</li>
+      <li>キー入力の診断記録（利用者が診断画面でオンにした場合のみ）。押したキーの文字を含み、本アプリの実行中にメモリ内にだけ保持されます。</li>
+    </ul>
+
+    <h4>(4) 端末の機能</h4>
+    <p>次の機能は、OS の許可ダイアログで利用者が許可した場合に限り利用します。</p>
+    <ul>
+      <li><strong>ローカルネットワーク</strong>: 同じネットワーク内のコンピュータへの接続と、ポート転送のため。</li>
+      <li><strong>位置情報</strong>: 利用者が <code>geo</code> コマンドやメニューで位置の追跡をオンにした場合に限り利用します。追跡をオンにしている間は、<strong>本アプリがバックグラウンドにあっても位置情報の取得を続けます</strong>。目的は、バックグラウンドでの接続の維持、現在地の座標をターミナルに表示すること、および指定した範囲から端末が離れたときにセッションを終了して通知すること（geo lock）です。取得した位置情報は端末内で扱い、<strong>本アプリが当方や第三者のサーバーへ送信することはありません</strong>。追跡は <code>geo stop</code> などでいつでも止められます。</li>
+      <li><strong>カメラ</strong>: 利用者が <code>facecam</code> コマンドを実行した場合に、前面カメラの映像を画面に小さく表示するため。映像は保存も送信もしません。</li>
+      <li><strong>Face ID</strong>: 本アプリの自動ロックと、隠したセッションを開くときの確認のため。認証は OS が行い、本アプリが顔のデータを受け取ることはありません。</li>
+      <li><strong>通知</strong>: 接続先などからの通知の依頼を受けたときや、geo lock でセッションを終了したときに、端末内で作成する通知（ローカル通知）を表示するため。</li>
+    </ul>
+    <p>このほか、セッションの表示中は、Apple の Handoff 機能により、接続先の別名と表示名が、同じ Apple Account でサインインしている利用者の他の端末に伝えられます。</p>
+
+    <h3>3. 外部サービス</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>サービス</th><th>用途</th><th>情報の流れ</th></tr></thead>
+      <tbody>
+        <tr><td data-label="サービス">利用者が指定する SSH / Mosh サーバー</td><td data-label="用途">ターミナルとしての接続</td><td data-label="情報の流れ">上記 2(1) の認証情報と 2(2) の入力内容を送信します。接続先は利用者が選び、当方は関与しません</td></tr>
+        <tr><td data-label="サービス">RevenueCat（RevenueCat, Inc. が提供する課金管理サービス）</td><td data-label="用途">アプリ内課金の購入状況の確認・管理</td><td data-label="情報の流れ">本アプリは起動時に RevenueCat の SDK を初期化し、購入状況の確認や購入・購入の復元の際に RevenueCat と通信します。送信する情報は、RevenueCat が本アプリのインストールごとに自動で作成する匿名の利用者 ID、App Store での購入・取引の情報、端末とアプリの情報（アプリのバージョンとビルド番号、アプリの識別子、OS の種類とバージョン、端末の機種、優先する言語、App Store の国・地域）、Apple が提供する「App のベンダー識別子」（IDFV）です。氏名・メールアドレス、接続先・認証情報、ターミナルでの入力内容、位置情報は送信しません。通信に伴い、IP アドレスなどの通信上の情報は RevenueCat のサーバーで処理されます</td></tr>
+        <tr><td data-label="サービス">GitHub</td><td data-label="用途">スニペットの一覧の取得、Mosh のサーバープログラムの取得</td><td data-label="情報の流れ">スニペットの画面を開いたときに公開されているスニペットの一覧を、また Mosh の接続先にサーバープログラムが無く利用者が導入を承認したときにそのプログラムを、それぞれダウンロードします。利用者の記録や識別子は送信しません。通信に伴い、IP アドレスなどの通信上の情報は GitHub のサーバーで処理されます</td></tr>
+        <tr><td data-label="サービス">Apple（App Store・Handoff）</td><td data-label="用途">アプリ内課金の決済、端末間の引き継ぎ</td><td data-label="情報の流れ">決済は Apple が行います。Handoff では上記 2(4) の情報が Apple の仕組みを通じて利用者の他の端末に伝えられます</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>このほか、利用者がコマンドなどで外部のウェブサイトやサーバーを開いた場合、その通信は利用者の操作によるもので、各サイトの方針に従って取り扱われます。</p>
+    <ul>
+      <li>RevenueCat のプライバシーポリシー: <a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a></li>
+      <li>GitHub のプライバシーに関する声明: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+      <li>Apple のプライバシーポリシー: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+    <p>RevenueCat・GitHub・Apple のサーバーは日本国外に所在する場合があり、上記の情報が国外で取り扱われることがあります。</p>
+    <p>本アプリは広告目的のトラッキングを行わず、広告識別子（IDFA）も取得しません。また、分析サービスや広告サービスは利用していません。</p>
+
+    <h3>4. アプリ内課金</h3>
+    <p>本アプリでは、App Store を通じたアプリ内課金を提供します。提供する内容・価格・期間は、購入前に本アプリ内または App Store 上で表示します。購入・決済は Apple の App Store を通じて行われ、クレジットカード番号などの決済情報を当方が受け取ることはありません。購入に関する条件は<a href="../../terms/">利用規約</a>をご確認ください。</p>
+    <p>本アプリは、購入済みの機能を提供するために、購入の有無や有効期間などを Apple の仕組み（StoreKit）と上記 3 の RevenueCat を通じて確認します。このため、<strong>購入・取引の情報は、上記の匿名の利用者 ID と結びついた購入履歴として RevenueCat のサーバーに保存されます</strong>。当方は、RevenueCat の管理画面で購入履歴を確認できますが、匿名の利用者 ID を利用者の氏名・メールアドレスなど個人を特定する情報と結びつけることはしません。</p>
+    <ul><li>目的: 購入済みの機能を提供するため、不正な購入を防ぐため、および購入状況を把握するため</li></ul>
+
+    <h3>5. データの保存期間と削除</h3>
+    <ul>
+      <li><strong>接続先・鍵（端末内）</strong>: 本アプリの接続先・鍵の画面から削除できます。本アプリを削除すると、端末内のデータは消去されます。ただし、iOS の仕組み上、キーチェーンに保存した情報は本アプリを削除した後も端末に残る場合があります。</li>
+      <li><strong>異常終了などの記録（端末内）</strong>: 診断画面から削除できます。</li>
+      <li><strong>購入履歴（RevenueCat 内）</strong>: 購入状況の確認・管理に必要な間、RevenueCat に保存されます。当方は利用者個人を特定する情報を持たないため、特定の利用者のデータを当方から特定できない場合があります。ご請求の扱いは共通プライバシーポリシーの「開示・訂正・削除などのご請求」に従います。</li>
+      <li>端末内の書類フォルダ（スニペットなど）は、「ファイル」アプリから参照・書き出しできます。</li>
+    </ul>
+
+    <h3>6. お問い合わせ</h3>
+    <ul>
+      <li>提供者: 【提供者名】</li>
+      <li>連絡先: <a href="mailto:【連絡先メールアドレス】">【連絡先メールアドレス】</a></li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- English -->
+  <section id="en" lang="en">
+    <p class="date">Effective date: 【Effective Date】</p>
+
+    <p>This page sets out the matters specific to the iOS/iPadOS application "Iroha Terminal" (the "App") under the <a href="../#en">common Privacy Policy</a> of 【Provider Name】 ("we", "us", or "our"). Anything not covered here is governed by the common Privacy Policy.</p>
+
+    <h3>1. Overview</h3>
+    <p>The App is a terminal for connecting to servers you specify over SSH and Mosh. <strong>The App does not require sign-up or account creation, and we do not operate any server that receives your connection details, credentials, or what you type in the terminal.</strong> The App communicates with third-party services other than us only as described in Section 3.</p>
+
+    <h3>2. Information We Handle</h3>
+
+    <h4>(1) Hosts and credentials</h4>
+    <p>Host information (alias, host name, port, user name, key to use, connection settings, etc.) is <strong>stored on your device</strong>. Host passwords and private keys are stored in the device keychain and are <strong>not synced to your other devices through iCloud Keychain or any other means</strong>. The host list is not synced through iCloud or any other means either.</p>
+    <p>Credentials such as passwords and keys are used <strong>only to authenticate to the server you connect to</strong>, when you start a connection. <strong>They are never sent to us or to any third party other than that server.</strong></p>
+    <ul><li>Purpose: to connect to the servers you specify.</li></ul>
+
+    <h4>(2) What you type and exchange with the server</h4>
+    <p>Characters and commands you type in the terminal while connected, files you choose for SFTP, and similar data are <strong>sent to the server you connected to</strong>. They are handled under the control of that server's administrator; we do not receive them.</p>
+
+    <h4>(3) Other information stored on your device</h4>
+    <p>The following information is stored on your device, and the App does not send it to us or to any third party:</p>
+    <ul>
+      <li>Records of host keys (such as known_hosts), SSH configuration files, and shell history</li>
+      <li>Data for resuming sessions, saved commands, and snippets</li>
+      <li>Learning data for Japanese kana-kanji conversion (conversion happens on your device)</li>
+      <li>Records of crashes and hangs of the App (up to 20). They leave your device only if you choose to share them from the diagnostics screen, and only to the destination you choose.</li>
+      <li>A key-input diagnostic log (only if you turn it on in the diagnostics screen). It includes the characters of the keys you press and is kept only in memory while the App is running.</li>
+    </ul>
+
+    <h4>(4) Device features</h4>
+    <p>The following features are used only after you grant permission in the OS prompt:</p>
+    <ul>
+      <li><strong>Local network</strong>: to connect to computers on the same network and for port forwarding.</li>
+      <li><strong>Location</strong>: used only if you turn on location tracking with the <code>geo</code> command or the menu. While tracking is on, <strong>the App keeps receiving location even when it is in the background</strong>. The purposes are to keep connections alive in the background, to show your current coordinates in the terminal, and to end sessions and notify you when your device leaves a range you set (geo lock). Location is handled on your device and is <strong>never sent by the App to our servers or to any third party</strong>. You can stop tracking at any time, for example with <code>geo stop</code>.</li>
+      <li><strong>Camera</strong>: to show a small front-camera view on screen when you run the <code>facecam</code> command. The video is neither recorded nor sent.</li>
+      <li><strong>Face ID</strong>: for the App's auto-lock and to confirm opening hidden sessions. Authentication is performed by the OS; the App never receives your face data.</li>
+      <li><strong>Notifications</strong>: to show notifications created on your device (local notifications) when a connected host or similar requests a notification, or when geo lock ends your sessions.</li>
+    </ul>
+    <p>In addition, while a session is shown, Apple's Handoff feature passes the host's alias and display name to your other devices signed in to the same Apple Account.</p>
+
+    <h3>3. Third-Party Services</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Service</th><th>Purpose</th><th>Data flow</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Service">SSH / Mosh servers you specify</td><td data-label="Purpose">Terminal connections</td><td data-label="Data flow">The credentials in 2(1) and the input in 2(2) are sent. You choose the server; we are not involved</td></tr>
+        <tr><td data-label="Service">RevenueCat (a purchase-management service provided by RevenueCat, Inc.)</td><td data-label="Purpose">Checking and managing the status of in-app purchases</td><td data-label="Data flow">The App initializes the RevenueCat SDK at launch and communicates with RevenueCat to check purchase status and when you make or restore a purchase. The information sent is: an anonymous user ID that RevenueCat creates automatically for each installation of the App; information about your App Store purchases and transactions; device and app information (app version and build number, app identifier, OS name and version, device model, preferred languages, App Store country or region); and Apple's "identifier for vendor" (IDFV). Your name, email address, hosts, credentials, terminal input, and location are not sent. Network information such as your IP address is processed by RevenueCat's servers as part of the connection</td></tr>
+        <tr><td data-label="Service">GitHub</td><td data-label="Purpose">Downloading the snippet list and the Mosh server program</td><td data-label="Data flow">The App downloads the public snippet list when you open the snippets screen, and downloads the Mosh server program when the server you connect to lacks it and you approve installing it. Your records and identifiers are not sent. Network information such as your IP address is processed by GitHub's servers as part of the connection</td></tr>
+        <tr><td data-label="Service">Apple (App Store, Handoff)</td><td data-label="Purpose">Payment for in-app purchases; continuing work across devices</td><td data-label="Data flow">Payment is processed by Apple. With Handoff, the information described in 2(4) is passed to your other devices through Apple's system</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>If you open an external website or server with a command or similar, that communication results from your own action and is handled according to that site's policies.</p>
+    <ul>
+      <li>RevenueCat privacy: <a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a></li>
+      <li>GitHub privacy statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+      <li>Apple privacy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+    <p>RevenueCat, GitHub, and Apple servers may be located outside your country or Japan, and the information above may be processed abroad.</p>
+    <p>The App does not track you for advertising purposes and does not obtain the advertising identifier (IDFA). It uses no analytics or advertising services.</p>
+
+    <h3>4. In-App Purchases</h3>
+    <p>The App offers in-app purchases through the App Store. What is offered, the price, and the period are shown in the App or on the App Store before you buy. Purchases and payments are processed through Apple's App Store, and we never receive payment details such as credit card numbers. See the <a href="../../terms/#en">Terms of Use</a> for purchase terms.</p>
+    <p>To provide purchased features, the App checks whether a purchase exists and when it expires through Apple's StoreKit and RevenueCat (Section 3). As a result, <strong>purchase and transaction information is stored on RevenueCat's servers as purchase history associated with the anonymous user ID described above</strong>. We can view purchase history in RevenueCat's dashboard, but we do not link the anonymous user ID to your name, email address, or other information that identifies you personally.</p>
+    <ul><li>Purpose: to provide purchased features, to prevent fraudulent purchases, and to understand the status of purchases.</li></ul>
+
+    <h3>5. Retention and Deletion</h3>
+    <ul>
+      <li><strong>Hosts and keys (on your device)</strong>: You can delete them on the App's host and key screens. Deleting the App erases its data on your device. However, due to how iOS works, information saved in the keychain may remain on the device after the App is deleted.</li>
+      <li><strong>Crash and hang records (on your device)</strong>: You can delete them on the diagnostics screen.</li>
+      <li><strong>Purchase history (in RevenueCat)</strong>: Kept in RevenueCat for as long as needed to check and manage purchase status. Because we hold no information that identifies you personally, we may be unable to single out a particular user's data. Requests are handled as described in "Requests Regarding Your Information" in the common Privacy Policy.</li>
+      <li>You can view and export the App's documents folder (snippets, etc.) from the Files app.</li>
+    </ul>
+
+    <h3>6. Contact</h3>
+    <ul>
+      <li>Provider: 【Provider Name】</li>
+      <li>Contact: <a href="mailto:【Contact Email】">【Contact Email】</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../">プライバシーポリシー / Privacy</a> ・ <a href="../../support/">サポート / Support</a> ・ <a href="../../terms/">利用規約 / Terms</a><br>
+    © 【Provider Name】
+  </div>
+</footer>
+
+</body>
+</html>
