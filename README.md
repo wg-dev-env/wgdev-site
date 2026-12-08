@@ -33,13 +33,14 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 共通ポリシー（`/privacy/`）には、全アプリに共通して言えることだけを書いています。
 アプリごとに異なる事項（取り扱う情報、利用する外部サービス、課金の有無、データの削除方法）はアプリ別ページに分け、共通ポリシーで「アプリ別ページが優先する」と定めています。
 アプリ別ページの記載は、各アプリのコードで確認できた事実だけです（確認できなかった点は下の要確認一覧へ）。
+ただし Gasotrack のページは、決定済みのアプリ側の改修（下の要確認一覧の Gasotrack の項）が出荷された後の状態を書いています。
 
 確認に使ったコード:
 
 | アプリ | リポジトリ・ブランチ | 主に見たところ |
 |---|---|---|
 | 一杯図鑑 | 53_RamenDB `main`（`b2a9cf3`） | `ios/project.yml`（権限文言・依存）、`App/IppaizukanApp.swift`（CloudKit 構成）、`Services/`（位置情報・地図検索・Firestore 同期・Trip Pass・全削除・書き出し）、`Resources/TripPass.storekit` |
-| Gasotrack | 51_Gasotrack `origin/develop` | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift`（送信イベント）、`GeofenceManager.swift`（自宅位置）、`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB）、`DataBackupService.swift` |
+| Gasotrack | 51_Gasotrack `origin/develop`（`15488ab`） | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift` と呼び出し元（送信イベントと付く値）、`GeofenceManager.swift`・`EVSettingsView.swift`（自宅位置）、`VehicleFormView.swift`・`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB への検索）、`DataBackupService.swift`、mixpanel-swift 6.4.1 のソース（自動で付く項目） |
 
 ### ローカルでの確認
 
@@ -110,12 +111,21 @@ grep -rn '【' --include='*.html' .
 
 ### Gasotrack
 
-- **既存ポリシーとの差分**: コードで確認した結果、Gasotrack リポジトリの既存ポリシー（`docs/privacy-policy.md`・`public/index.html`）と次の点が食い違う。こちらのアプリ別ページはコードに合わせて書いた。既存側を直すか、共通サイトへ一本化して既存ページをどう扱うかを決める。
-  1. 燃費データベースの検索では、車種名などの検索語を Firestore へ送っている（既存は「利用者のデータを送信することはありません」）。
-  2. Mixpanel に送るイベントには、燃費の値・充電量・節約額などの数値が付く（既存は例示がイベント名のみ）。
-  3. 自宅付近リマインダーは位置情報の「常に許可」を求めている（既存に記載なし）。
-- **Mixpanel の「匿名」の扱い**: アプリのコードでは氏名等を送っていない（`identify` 等の呼び出しなし、`trackAutomaticEvents: false`）。ただし SDK 既定の端末ごとの識別子や、IP アドレスからの地域推定をどう扱うかは SDK・Mixpanel 側の設定次第で、コードからは確定できない。App Privacy の回答（確定済み）と文面が合っているか確認する。
-- **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/gasotrack/` か `/privacy/` か。
+ポリシーとコードの食い違いを調べたうえで（燃費 DB への検索語の送信、Mixpanel に付く数値・識別子・端末情報、位置情報の「常に許可」など）、次の方針が決まった。アプリ別ページはこの方針で書き直してある。
+
+- 燃費 DB の検索（車名欄の入力を自動で送る）と、Mixpanel に付く数値（燃費の値・充電量・節約額）は、コードを変えずに文面で開示する。
+- アプリ側を次のとおり改修する（**別作業で進行中**）: 自宅リマインダーを位置情報の「使用中のみ」で動く方式にする／Mixpanel の IP アドレスからの地域推定を止める／設定画面に「利用状況の送信」（英語 "Share usage data"）のスイッチを足す。
+- App Privacy の回答に「端末ID」（Identifiers → Device ID）と「その他のデータ」（Other Data → Other Data Types）を追加する（どちらも用途は分析、ユーザーに紐づかない、トラッキングなし）。
+- ポリシーは共通サイトへ一本化する。
+
+残っている事項:
+
+- **アプリ側の改修との順序**: ページは上の改修が済んだ後の状態（「使用中のみ」で足りる、IP からの地域推定をしない、「利用状況の送信」で止められる）を書いている。改修を含む版が出荷されるまで、ページの記載が実際のアプリより先行する。公開・申請は改修版の出荷に合わせる。
+- **Mixpanel の管理画面での確認**: プロジェクトの保存期間（年数。ページは「Mixpanel の保存期間に従う」とだけ書いている）と、イベントに City / Region が付いているか（改修前の版で送ったぶんを含む）。
+- **Firebase `car-fuel-db` の確認**: Data Access 監査ログが無効か（有効だと検索語が残るため、App Privacy に Search History の追加が要る）、セキュリティルールが読み取り専用か。
+- **App Privacy 回答の反映**: 上の回答を App Store Connect に入力し、アプリの `PrivacyInfo.xcprivacy` の宣言もそろえる（App Store Connect 上の入力済みかどうかは未確認）。
+- **Gasotrack リポジトリの既存ポリシーページ**（`docs/privacy-policy.md`・`public/index.html`）: 共通サイトの公開後にやめる（このリポジトリの作業範囲外）。
+- **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/gasotrack/` か `/privacy/` か。アプリ内に置くポリシーへのリンク（審査ガイドライン 5.1.1(i)）も同じ URL にする。
 
 ### 一杯図鑑（53_RamenDB）
 
