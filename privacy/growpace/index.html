@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowPace プライバシーポリシー（アプリ別） / Privacy — Wataru Goto</title>
+<meta name="description" content="GrowPace における情報の取り扱い（共通プライバシーポリシーのアプリ別ページ）。">
+<link rel="canonical" href="https://wg-dev-env.github.io/wgdev-site/privacy/growpace/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../">Wataru Goto</a>
+    <nav class="site-nav" aria-label="サイト内 / Site">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Privacy</a>
+      <a href="../../support/">Support</a>
+      <a href="../../terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="breadcrumb"><a href="../">プライバシーポリシー / Privacy Policy</a> › GrowPace</p>
+  <h1>GrowPace プライバシーポリシー（アプリ別） / GrowPace App-Specific Privacy Details</h1>
+  <p class="lang-nav"><a href="#ja">日本語</a> ・ <a href="#en">English</a></p>
+
+  <!-- 日本語 -->
+  <section id="ja">
+    <p class="date">制定日: 2026年12月20日</p>
+
+    <p>このページは、Wataru Goto（以下「当方」といいます）の<a href="../">共通プライバシーポリシー</a>のうち、iOS / watchOS アプリケーション「GrowPace」（Apple Watch 用のアプリを含みます。以下「本アプリ」といいます）に固有の事項を定めるものです。ここに記載のない事項は、共通プライバシーポリシーに従います。</p>
+
+    <h3>1. 概要</h3>
+    <p>本アプリは、歩き・マラソン・トレイル・自転車の大会に向けて、日々の記録から準備の進み具合を示すアプリです。<strong>本アプリはユーザー登録（アカウント作成）を必要とせず、利用者の記録やヘルスケアのデータを当方のサーバーへ送信することはありません。</strong>本アプリは、分析サービス・広告サービスを利用していません。アプリ内課金はありません。</p>
+
+    <h3>2. 取り扱う情報</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>情報</th><th>保存先</th><th>目的</th><th>当方への送信</th></tr></thead>
+      <tbody>
+        <tr><td data-label="情報">目標（大会名、日付、種目、距離、制限時間、目標タイム、関門）、大会の結果</td><td data-label="保存先">利用者の端末内、および利用者ご自身の iCloud（CloudKit のプライベートデータベース）</td><td data-label="目的">準備の達成率・現状のタイムの計算と表示、複数端末間の同期</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">手で入力した記録（種目、日時、距離、時間）、記録への補足（夜間・タイムトライアルなどの印、メモ）</td><td data-label="保存先">同上</td><td data-label="目的">同上</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">手で入力した体とコンディションの記録（体調、疲れ、睡眠時間、痛みのメモ、体重、体脂肪率）</td><td data-label="保存先">同上</td><td data-label="目的">ボディメイク画面での表示と推移、記録からの示唆、複数端末間の同期</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">ヘルスケアから読み取ったデータ（下記 3）</td><td data-label="保存先">本アプリには保存しません（表示と計算のために端末のメモリ上で使い、経路の表示用に間引いた結果だけを端末内に一時的に保存します。iCloud には保存しません）</td><td data-label="目的">準備の達成率・現状のタイムの計算、記録と体の推移の表示</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">本アプリと Apple Watch で計測した記録（経路、距離、時間、計測を始めたころの天気と気温、関門の通過時刻）</td><td data-label="保存先">利用者の端末のヘルスケア。計測中は端末内のファイルに書き足し、保存後に消します。ヘルスケアへの保存を許可していない場合は、経路を除いた記録を上記の iCloud に保存します</td><td data-label="目的">計測した記録を残し、ほかの記録と同じように扱うため</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">表示の設定（距離の単位など）</td><td data-label="保存先">利用者の端末内（同期しません）</td><td data-label="目的">表示のため</td><td data-label="当方への送信">しません</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>3. 端末の機能へのアクセス</h3>
+    <ul>
+      <li><strong>ヘルスケア（読み取り）</strong>: ワークアウト（距離・時間・経路・平均心拍・きつさ）、心拍数、睡眠、体重・体脂肪率・BMI・除脂肪体重、安静時心拍数、心拍変動、酸素摂取量（VO₂max）、歩行の記録（歩行速度・歩幅・歩行の左右差・両脚支持時間）を読み取ります。読み取った値は端末の外へ送りません。</li>
+      <li><strong>ヘルスケア（書き込み）</strong>: 本アプリと Apple Watch で計測した記録（ワークアウト・距離・経路）だけを書き込みます。手で入力した体重などは書き込みません。</li>
+      <li><strong>位置情報</strong>: 計測中の経路と標高を記録するために使います。<strong>計測中は、画面を閉じても位置の記録を続けます。</strong>計測していないときは、天気を表示するために大まかな現在地を取得することがあります（位置情報の利用を許可している場合だけ）。</li>
+    </ul>
+    <p>いずれも任意です。許可しない場合でも、その機能以外は通常どおりご利用いただけます。許可は、端末の設定アプリ（ヘルスケアの許可はヘルスケア アプリ）からいつでも変更できます。</p>
+
+    <h3>4. 外部サービス</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>サービス</th><th>用途</th><th>情報の流れ</th></tr></thead>
+      <tbody>
+        <tr><td data-label="サービス">Apple iCloud / CloudKit</td><td data-label="用途">目標・記録・体とコンディションの記録の保存と端末間同期</td><td data-label="情報の流れ">利用者自身の iCloud に保存（当方はアクセスできません）</td></tr>
+        <tr><td data-label="サービス">Apple ヘルスケア（HealthKit）</td><td data-label="用途">記録と体のデータの読み取り、計測した記録の保存</td><td data-label="情報の流れ">利用者の端末内で読み書きします</td></tr>
+        <tr><td data-label="サービス">Apple Weather（WeatherKit）</td><td data-label="用途">現在地の天気と気温の表示</td><td data-label="情報の流れ">天気を取得するときに、大まかな現在地が Apple へ送られます。当方は受け取りません</td></tr>
+        <tr><td data-label="サービス">Apple マップ（MapKit）</td><td data-label="用途">記録の詳細での地図の表示</td><td data-label="情報の流れ">地図を表示するために、表示する範囲の地図データを Apple から受け取ります</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Apple のプライバシーポリシー: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+    <p>Apple のサーバーは日本国外に所在する場合があります。</p>
+
+    <h3>5. iPhone と Apple Watch の間の通信</h3>
+    <p>本アプリは、準備中の目標と関門を iPhone から Apple Watch へ送り、Apple Watch 内に写しを置きます（本番として測るときに関門との差を出すため）。この通信は利用者の端末の間だけで行われます。Apple Watch で計測した記録はヘルスケアに保存され、iPhone の本アプリはヘルスケアから読み取ります。</p>
+
+    <h3>6. データの削除</h3>
+    <ul>
+      <li><strong>手で入力した記録</strong>: 記録の詳細画面の「編集」から削除できます。</li>
+      <li><strong>体重・体脂肪率</strong>: ボディメイク画面の「手で入れた記録」の一覧から削除できます。</li>
+      <li><strong>睡眠時間・痛みのメモ</strong>: その日の入力画面から消せます。</li>
+      <li><strong>本アプリのデータをまとめて削除</strong>: 端末の設定アプリで［ユーザー名］＞［iCloud］＞［ストレージを管理］から GrowPace のデータを削除してください。削除は同じ Apple ID のほかの端末にも反映されます。</li>
+      <li><strong>ヘルスケアに保存した記録</strong>: ヘルスケア アプリから削除できます。</li>
+    </ul>
+
+    <h3>7. 健康に関する表示について</h3>
+    <p>本アプリが示す準備の達成率・現状のタイムなどは、記録をもとにした目安です。医療上の助言や、大会の結果を保証するものではありません。</p>
+
+    <h3>8. お問い合わせ</h3>
+    <ul>
+      <li>提供者: Wataru Goto</li>
+      <li>連絡先: <a href="mailto:gdservice.app@gmail.com">gdservice.app@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- English -->
+  <section id="en" lang="en">
+    <p class="date">Effective date: December 20, 2026</p>
+
+    <p>This page sets out the matters specific to the iOS/watchOS application "GrowPace" (including its Apple Watch app; the "App") under the <a href="../#en">common Privacy Policy</a> of Wataru Goto ("we", "us", or "our"). Anything not covered here is governed by the common Privacy Policy.</p>
+
+    <h3>1. Overview</h3>
+    <p>The App shows how your preparation for a walking, marathon, trail, or cycling event is coming along, based on your everyday workouts. <strong>The App does not require sign-up or account creation, and your records and Health data are never sent to our servers.</strong> The App does not use any analytics or advertising services. There are no in-app purchases.</p>
+
+    <h3>2. Information Handled</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Information</th><th>Where it is stored</th><th>Purpose</th><th>Sent to us?</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Information">Goals (event name, date, sport, distance, time limit, target time, checkpoints) and event results</td><td data-label="Where it is stored">On your device and in your own iCloud (CloudKit private database)</td><td data-label="Purpose">To calculate and show your readiness and current finish, and to sync across your devices</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Workouts you enter manually (sport, date and time, distance, duration) and notes on workouts (tags such as night or time trial, and memos)</td><td data-label="Where it is stored">Same as above</td><td data-label="Purpose">Same as above</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Body and condition entries you enter manually (how you feel, fatigue, sleep time, pain notes, weight, body fat percentage)</td><td data-label="Where it is stored">Same as above</td><td data-label="Purpose">To show them and their trends on the Body screen, to show observations from your records, and to sync across your devices</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Data read from Health (see Section 3)</td><td data-label="Where it is stored">Not stored by the App. It is used in your device's memory for display and calculation; only a simplified copy of routes is cached on your device for display. It is not stored in iCloud</td><td data-label="Purpose">To calculate readiness and current finish, and to show your workouts and body trends</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Workouts recorded with the App or its Apple Watch app (route, distance, duration, weather and temperature around the start, checkpoint times)</td><td data-label="Where it is stored">Health on your device. While recording, data is appended to a file on your device and deleted after saving. If you have not allowed saving to Health, the workout is stored in your iCloud as above, without the route</td><td data-label="Purpose">To keep recorded workouts and treat them like your other workouts</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Display settings (such as distance unit)</td><td data-label="Where it is stored">On your device only (not synced)</td><td data-label="Purpose">For display</td><td data-label="Sent to us?">No</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>3. Access to Device Features</h3>
+    <ul>
+      <li><strong>Health (read)</strong>: The App reads workouts (distance, duration, route, average heart rate, effort), heart rate, sleep, weight, body fat percentage, BMI, lean body mass, resting heart rate, heart rate variability, cardio fitness (VO₂ max), and mobility data (walking speed, step length, walking asymmetry, double support time). Values read are never sent off your device.</li>
+      <li><strong>Health (write)</strong>: The App writes only workouts recorded with the App or its Apple Watch app (workout, distance, route). Values you enter manually, such as weight, are not written.</li>
+      <li><strong>Location</strong>: Used to record your route and elevation while recording. <strong>Recording continues when the screen is off.</strong> When not recording, the App may get your approximate location to show the weather (only if you have allowed location access).</li>
+    </ul>
+    <p>All of these are optional. If you decline, the rest of the App remains available. You can change permissions at any time in the Settings app (Health permissions in the Health app).</p>
+
+    <h3>4. Third-Party Services</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Service</th><th>Purpose</th><th>Data flow</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Service">Apple iCloud / CloudKit</td><td data-label="Purpose">Store and sync goals, workouts, and body and condition entries</td><td data-label="Data flow">Stored in your own iCloud (we have no access)</td></tr>
+        <tr><td data-label="Service">Apple Health (HealthKit)</td><td data-label="Purpose">Read workouts and body data; save recorded workouts</td><td data-label="Data flow">Read and written on your device</td></tr>
+        <tr><td data-label="Service">Apple Weather (WeatherKit)</td><td data-label="Purpose">Show the weather and temperature where you are</td><td data-label="Data flow">When the weather is requested, your approximate location is sent to Apple. We do not receive it</td></tr>
+        <tr><td data-label="Service">Apple Maps (MapKit)</td><td data-label="Purpose">Show maps on the workout detail screen</td><td data-label="Data flow">Map data for the area shown is received from Apple</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Apple Privacy Policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+    <p>Apple servers may be located outside your country or Japan.</p>
+
+    <h3>5. Communication Between iPhone and Apple Watch</h3>
+    <p>The App sends your current goals and checkpoints from iPhone to Apple Watch and keeps a copy on the watch (to show the gap to checkpoints when recording an event). This communication takes place only between your own devices. Workouts recorded on Apple Watch are saved to Health, and the iPhone app reads them from Health.</p>
+
+    <h3>6. Deleting Your Data</h3>
+    <ul>
+      <li><strong>Manual workouts</strong>: Delete them via "Edit" on the workout detail screen.</li>
+      <li><strong>Weight and body fat</strong>: Delete them from the list of manual entries on the Body screen.</li>
+      <li><strong>Sleep time and pain notes</strong>: Clear them on that day's entry screen.</li>
+      <li><strong>Delete all of the App's data</strong>: In the Settings app, go to [your name] › iCloud › Manage Storage and delete GrowPace's data. The deletion also applies to your other devices signed in with the same Apple ID.</li>
+      <li><strong>Workouts saved to Health</strong>: Delete them in the Health app.</li>
+    </ul>
+
+    <h3>7. About Health-Related Information</h3>
+    <p>Readiness, current finish, and other figures shown in the App are estimates based on your records. They are not medical advice and do not guarantee any event result.</p>
+
+    <h3>8. Contact</h3>
+    <ul>
+      <li>Provider: Wataru Goto</li>
+      <li>Contact: <a href="mailto:gdservice.app@gmail.com">gdservice.app@gmail.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../">プライバシーポリシー / Privacy</a> ・ <a href="../../support/">サポート / Support</a> ・ <a href="../../terms/">利用規約 / Terms</a><br>
+    © Wataru Goto
+  </div>
+</footer>
+
+</body>
+</html>
