@@ -18,6 +18,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 /privacy/gasotrack/     privacy/gasotrack/index.html Gasotrack のアプリ別ページ（差分）
 /privacy/moshterm/      privacy/moshterm/index.html  Iroha Terminal のアプリ別ページ（差分）
 /privacy/saunalog/      privacy/saunalog/index.html  TotonoiNote のアプリ別ページ（差分）
+/privacy/growpace/      privacy/growpace/index.html  GrowPace のアプリ別ページ（差分）
 /support/               support/index.html           共通サポート（問い合わせ方法・FAQ）
 /terms/                 terms/index.html             利用規約（アプリ内課金・自動更新サブスクの条件を含む）
                         assets/style.css             全ページ共通のスタイル
@@ -28,7 +29,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 - サイト内リンクはすべて相対パスです。ドメインが決まる前でもローカルで確認でき、ドメイン確定後もそのまま動きます。
 - 体裁は Gasotrack の既存ポリシーページ（`public/index.html`）を土台にしています。スマホ幅で読め、OS の設定に合わせてライト／ダークを切り替えます。
 - 解析タグ・外部スクリプト・外部フォントは読み込みません（本文中の外部サイトへのリンクのみ）。
-- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
+- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`、GrowPace は `com.wgdev.GrowPace` → `growpace`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
 
 ### アプリ別ページの役割
 
@@ -46,6 +47,7 @@ Iroha Terminal のページも、課金と RevenueCat を残すという決定�
 | Gasotrack | 51_Gasotrack `origin/develop`（`15488ab`） | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift` と呼び出し元（送信イベントと付く値）、`GeofenceManager.swift`・`EVSettingsView.swift`（自宅位置）、`VehicleFormView.swift`・`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB への検索）、`DataBackupService.swift`、mixpanel-swift 6.4.1 のソース（自動で付く項目） |
 | Iroha Terminal | 64_MoshTerm/blink `moshterm`（`50f0a546`） | `Blink/Info.plist`（権限文言）、`Blink/AppDelegate.m`・`Blink/Subscriptions/`（RevenueCat の初期化・購入・復元）、`Blink/GeoManager.m`・`Blink/Commands/geo.m`（位置情報）、`BlinkConfig/`（接続先・鍵の保存先）、`Blink/Custom/Diagnostics/`（診断記録）、purchases-ios 5.95.0 のソース（`HTTPClient.swift` の送信ヘッダ）。ほかは調査報告書 `apps-privacy-audit-s1` の Iroha Terminal の節による |
 | TotonoiNote | 52_Sauna_log `main`（`edeae9d`） | `project.yml`（権限文言・依存・entitlements）、`TotonoiNote/Services/HealthKitService.swift`・`TotonoiNote Watch App/Services/`（ヘルスケアの読み取り項目・ワークアウトの保存・モーション・通知）、`LocationService.swift`・`MapFacilitySearchService.swift`（位置情報・地図検索）、`FirestoreService.swift`（`saunas`・`articles` の読み取り）、`StoreService.swift`・`Products.storekit`（月額・年額の自動更新サブスク）、`SessionCSVExporter.swift`（書き出し）、`firestore.rules` |
+| GrowPace | 68_GrowPace `main`（`45d2dfc`） | `ios/project.yml`（権限文言・背景モード・依存）、`GrowPace/Services/HealthKitReader.swift`・`HealthKitBodyReader.swift`（ヘルスケアの読み取り項目）、`HealthKitWorkoutWriter.swift`・`RecordingSaver.swift`（計測した記録の保存）、`LocationService.swift`（計測中の位置情報）、`WeatherProvider.swift`（天気・大まかな位置）、`WatchGoalSender.swift`（Watch へ送る項目）、`App/StoreBootstrap.swift` と `Models/`（CloudKit に同期する項目）、`GrowPaceWatch/`（Watch の計測と受信）、`PrivacyInfo.xcprivacy` |
 
 ### ローカルでの確認
 
@@ -114,7 +116,7 @@ grep -rn '【' --include='*.html' .
 - **利用規約と Apple 標準 EULA の関係**: 現在の下書きは「Apple の標準 EULA も適用され、規約に無い事項は標準 EULA に従う」としている。App Store Connect で標準 EULA のまま使うか、独自 EULA として登録するかを決める。
 - **提供者名とストア表示名**: App Store Connect の販売者名（個人アカウントでは本名になる可能性）とページの提供者名をどう揃えるか（提供者情報マスター §4）。
 - **特定商取引法に基づく表記**: アプリ内課金のあるアプリで別途の表記が要るかどうか。
-- **アプリ一覧に載せるアプリ**: トップページには、アプリ別ページを作った 4 本だけを載せている。残りは申請準備に合わせて追加する。
+- **アプリ一覧に載せるアプリ**: トップページには、アプリ別ページを作った 5 本だけを載せている。残りは申請準備に合わせて追加する。
 
 ### Gasotrack
 
@@ -183,6 +185,16 @@ grep -rn '【' --include='*.html' .
 - **Firebase SDK の通信**: 利用者の記録は送っていないが、SDK の通信そのものが App Privacy 上の「収集」に当たらないかは、一杯図鑑と同じく確認していない。
 - **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/saunalog/` か `/privacy/` か。
 
+### GrowPace（68_GrowPace）
+
+アプリ別ページは、コードで確認できた事実だけで書いた。ページに書かずに残した事項・アプリ側の対応:
+
+- **手で入れた体の記録を iCloud に置いていること**: 体重・体脂肪・体調・疲れ・睡眠・痛みのメモの手入力は、SwiftData のモデルとして CloudKit のプライベートデータベースへ同期される。ヘルスケアから読んだ値はアプリに複製しない。審査ガイドライン 5.1.3(ii) については、同期を残したまま審査メモで説明する方針（ページも iCloud に保存すると書いている）。
+- **アプリ内のリンク**: 設定画面に、プライバシーポリシー（`/privacy/growpace/`）とサポート（`/support/`）へのリンクがまだ無い。アプリ側で足す。
+- **目標の削除**: 目標を消す機能がアプリの通常の画面に無い。ページは、手入力の記録・体重などはアプリ内で、まとめて消すときは iCloud のストレージ管理から、と案内している。アプリ内に目標の削除を足すなら、ページ 6 を書き直す。
+- **健康効果の表現**: ページには「準備の達成率と現状のタイムは目安で、医療の助言でも結果の保証でもない」と書いた。ストアの文言は審査ガイドライン 1.4.1 に沿って別途確認する。
+- **App Store Connect に登録するポリシー URL**: `/privacy/growpace/` を入れる予定。
+
 ### アプリ別ページが未作成のアプリ
 
 差分ページはまだ作っていない。作るときは各アプリのコードで次の点を確認する。
@@ -192,7 +204,6 @@ grep -rn '【' --include='*.html' .
 |---|---|---|
 | 61_DriveSpot（`com.wgdev.drivespot`） | 走行中の位置情報の扱い（取得のタイミング、バックグラウンド取得の有無、保存先）。Firebase で何を送受信するか | CoreLocation・MapKit・CoreMotion・CloudKit・FirebaseCore を import。拡張ターゲット（`DriveActivity`）あり |
 | 66_PetitCarnet（`com.wgdev.petitcarnet`） | iCloud 共有で他の利用者に見える情報。位置情報・写真の扱い | CloudKit・CoreLocation・MapKit・PhotosUI を import |
-| 68_GrowPace（`com.wgdev.GrowPace`） | ヘルスケアの読み書きの範囲。位置情報の用途 | HealthKit・CloudKit・CoreLocation を import |
 | 23_IPA_SA（SAStudy、`com.wgdev.sastudy`） | 取り扱う情報が端末内で完結するか | Vision を import |
 | 24_IPA_SC（SCStudy） | すべて | ローカルにクローンが無く未確認 |
 | 58_ViolinScoreMK（Bowscore、`com.violinscoremk.bowscore`） | マイク・音声の用途と保存先 | AVFoundation を import |
