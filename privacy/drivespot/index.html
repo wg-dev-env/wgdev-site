@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Drive Holic プライバシーポリシー（アプリ別） / Privacy — Wataru Goto</title>
+<meta name="description" content="Long Drive Holic における情報の取り扱い（共通プライバシーポリシーのアプリ別ページ）。">
+<link rel="canonical" href="https://wg-dev-env.github.io/wgdev-site/privacy/drivespot/">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../../">Wataru Goto</a>
+    <nav class="site-nav" aria-label="サイト内 / Site">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Privacy</a>
+      <a href="../../support/">Support</a>
+      <a href="../../terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="breadcrumb"><a href="../">プライバシーポリシー / Privacy Policy</a> › Long Drive Holic</p>
+  <h1>Long Drive Holic プライバシーポリシー（アプリ別） / Long Drive Holic App-Specific Privacy Details</h1>
+  <p class="lang-nav"><a href="#ja">日本語</a> ・ <a href="#en">English</a></p>
+
+  <!-- 日本語 -->
+  <section id="ja">
+    <p class="date">制定日: 2026年12月21日</p>
+
+    <p>このページは、Wataru Goto（以下「当方」といいます）の<a href="../">共通プライバシーポリシー</a>のうち、iOS アプリケーション「Long Drive Holic」（以下「本アプリ」といいます）に固有の事項を定めるものです。ここに記載のない事項は、共通プライバシーポリシーに従います。</p>
+
+    <h3>1. 概要</h3>
+    <p>本アプリは、ドライブを記録し、道の駅・名城・ドライブ名所などのスポットを訪れてスタンプを集めるためのアプリです。<strong>本アプリはユーザー登録（アカウント作成）を必要とせず、利用者の記録を当方のサーバーへ送信することはありません。</strong>本アプリは、分析サービス・広告サービスを利用していません。アプリ内課金はありません。</p>
+
+    <h3>2. 取り扱う情報</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>情報</th><th>保存先</th><th>目的</th><th>当方への送信</th></tr></thead>
+      <tbody>
+        <tr><td data-label="情報">ドライブの記録（走行距離、所要時間、走行経路、速度、訪問したスポット、ドライブスコア）、スポットの訪問記録、獲得したバッジ</td><td data-label="保存先">利用者の端末内、および利用者ご自身の iCloud（CloudKit のプライベートデータベース）</td><td data-label="目的">記録・スタンプ・統計の表示、複数端末間の同期</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">位置情報（現在地の座標）</td><td data-label="保存先">走行経路・訪問記録の一部として、同上</td><td data-label="目的">走行経路の記録、スポットへのチェックイン判定、近くのスポット・現在地の天気・地名の表示</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">モーション（加速度・ジャイロ）</td><td data-label="保存先">センサーの生データは保存しません。検出した急ブレーキ・急加速・急ハンドル（発生した日時・地点・強さ）とスコアを、ドライブの記録の一部として保存します</td><td data-label="目的">ドライブスコアの算出</td><td data-label="当方への送信">しません</td></tr>
+        <tr><td data-label="情報">アプリの設定（表示テーマ、記録の自動開始、通知音など）</td><td data-label="保存先">利用者の端末内</td><td data-label="目的">設定の保持</td><td data-label="当方への送信">しません</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>3. 端末の機能へのアクセス</h3>
+    <ul>
+      <li><strong>位置情報（アプリの使用中のみ）</strong>: ドライブの記録中は、画面を消していても走行経路を記録するために現在地を取得し続けます（取得中は iOS が画面上部に表示を出します）。記録していないときは、アプリを開いている間だけ取得します。</li>
+      <li><strong>モーション</strong>: ドライブの記録中に限り、運転の加減速・ハンドル操作からドライブスコアを算出するために使用します。</li>
+    </ul>
+    <p>いずれも任意です。許可しない場合でも本アプリは動作しますが、走行経路の記録・チェックイン・ドライブスコアの算出は利用できません。許可はいつでも端末の設定アプリから変更できます。</p>
+
+    <h3>4. 外部サービス</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>サービス</th><th>用途</th><th>情報の流れ</th></tr></thead>
+      <tbody>
+        <tr><td data-label="サービス">Apple iCloud / CloudKit</td><td data-label="用途">ドライブの記録・訪問記録・バッジの保存と端末間同期</td><td data-label="情報の流れ">利用者自身の iCloud に保存（当方はアクセスできません）</td></tr>
+        <tr><td data-label="サービス">Apple Weather（WeatherKit）</td><td data-label="用途">待機画面に現在地の天気を表示</td><td data-label="情報の流れ">天気を取得する際、現在地の座標が Apple へ送られます（取得は30分に1回程度に間引きます）</td></tr>
+        <tr><td data-label="サービス">Apple の地名検索（Core Location の逆ジオコーディング）</td><td data-label="用途">最高速度を記録した地点の地名の表示</td><td data-label="情報の流れ">地名を調べる際、その地点の座標が Apple へ送られます（調べた地名は端末内に保存し、再取得しません）</td></tr>
+        <tr><td data-label="サービス">Apple マップ（MapKit）</td><td data-label="用途">地図の表示</td><td data-label="情報の流れ">地図の表示に必要な範囲の情報が Apple へ送られます</td></tr>
+        <tr><td data-label="サービス">外部リンク（Apple マップ）</td><td data-label="用途">スポットまでの経路を Apple マップで開く</td><td data-label="情報の流れ">利用者がボタンをタップした場合に限り、目的地となるスポットの座標を Apple マップへ渡します</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Apple のプライバシーポリシー: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+    <p>Apple のサーバーは日本国外に所在する場合があります。ドライブの振り返りコメントは、対応する端末では端末内の Apple Intelligence で生成し、外部へは送信しません。</p>
+
+    <h3>5. 本アプリに収録しているスポットのデータ</h3>
+    <p>道の駅・名城・ドライブ名所などのスポット情報は、公開データをもとに本アプリにあらかじめ収録しているもので、利用者の情報とは関係ありません。出典は本アプリの「設定 ▸ アプリについて」に表示しています。</p>
+
+    <h3>6. データの削除</h3>
+    <ul>
+      <li><strong>個々の記録</strong>: 統計タブのドライブ履歴から、記録を個別に削除できます。</li>
+      <li><strong>すべての記録</strong>: 「設定 ▸ すべての記録を削除」で、ドライブの記録とスポットの訪問記録を削除できます。取り消しはできません。</li>
+      <li><strong>アプリの削除</strong>: 端末からアプリを削除すると、端末内の記録も削除されます。iCloud に保存された記録は、端末の「設定 ▸ Apple アカウント ▸ iCloud」から本アプリのデータを削除してください。</li>
+    </ul>
+
+    <h3>7. お問い合わせ</h3>
+    <ul>
+      <li>提供者: Wataru Goto</li>
+      <li>連絡先: <a href="mailto:gdservice.app@gmail.com">gdservice.app@gmail.com</a></li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- English -->
+  <section id="en" lang="en">
+    <p class="date">Effective date: December 21, 2026</p>
+
+    <p>This page sets out the matters specific to the iOS application "Long Drive Holic" (the "App") under the <a href="../#en">common Privacy Policy</a> of Wataru Goto ("we", "us", or "our"). Anything not covered here is governed by the common Privacy Policy.</p>
+
+    <h3>1. Overview</h3>
+    <p>The App lets you log your drives and collect stamps by visiting spots such as roadside stations (michi-no-eki), castles, and scenic drives. <strong>The App does not require sign-up or account creation, and your records are never sent to our servers.</strong> The App does not use any analytics or advertising services, and it offers no in-app purchases.</p>
+
+    <h3>2. Information Handled</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Information</th><th>Where it is stored</th><th>Purpose</th><th>Sent to us?</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Information">Drive records (distance, duration, route, speed, spots visited, drive score), spot visit history, and badges earned</td><td data-label="Where it is stored">On your device and in your own iCloud (CloudKit private database)</td><td data-label="Purpose">To display your records, stamps, and statistics and sync them across your devices</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Location (your current coordinates)</td><td data-label="Where it is stored">As part of routes and visit history, same as above</td><td data-label="Purpose">To record your route, check you in at spots, and show nearby spots, local weather, and place names</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">Motion (accelerometer and gyroscope)</td><td data-label="Where it is stored">Raw sensor data is not stored. Detected hard braking, rapid acceleration, and sharp turns (time, location, and intensity) and the resulting score are saved as part of the drive record</td><td data-label="Purpose">To calculate your drive score</td><td data-label="Sent to us?">No</td></tr>
+        <tr><td data-label="Information">App settings (theme, automatic recording, sound alerts, etc.)</td><td data-label="Where it is stored">On your device</td><td data-label="Purpose">To keep your settings</td><td data-label="Sent to us?">No</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>3. Access to Device Features</h3>
+    <ul>
+      <li><strong>Location (while using the App only)</strong>: While a drive is being recorded, the App keeps obtaining your location to record the route, even with the screen off (iOS shows an indicator at the top of the screen while this happens). When not recording, location is obtained only while the App is open.</li>
+      <li><strong>Motion</strong>: Used only while a drive is being recorded, to calculate a drive score from acceleration, braking, and steering.</li>
+    </ul>
+    <p>Both are optional. If you decline, the App still works, but route recording, check-ins, and drive scores will not be available. You can change these permissions at any time in your device's Settings app.</p>
+
+    <h3>4. Third-Party Services</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Service</th><th>Purpose</th><th>Data flow</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Service">Apple iCloud / CloudKit</td><td data-label="Purpose">Store and sync drive records, visit history, and badges</td><td data-label="Data flow">Stored in your own iCloud (we have no access)</td></tr>
+        <tr><td data-label="Service">Apple Weather (WeatherKit)</td><td data-label="Purpose">Show the weather at your current location on the home screen</td><td data-label="Data flow">Your current coordinates are sent to Apple when the weather is fetched (limited to about once every 30 minutes)</td></tr>
+        <tr><td data-label="Service">Apple place-name lookup (Core Location reverse geocoding)</td><td data-label="Purpose">Show the place name where your top speed was recorded</td><td data-label="Data flow">The coordinates of that point are sent to Apple (the result is saved on the device and not looked up again)</td></tr>
+        <tr><td data-label="Service">Apple Maps (MapKit)</td><td data-label="Purpose">Display maps</td><td data-label="Data flow">Information needed to display the map area is sent to Apple</td></tr>
+        <tr><td data-label="Service">External link (Apple Maps)</td><td data-label="Purpose">Open directions to a spot in Apple Maps</td><td data-label="Data flow">Only when you tap the button, the spot's coordinates are passed to Apple Maps as the destination</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Apple Privacy Policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+    </ul>
+    <p>Apple servers may be located outside your country or Japan. On supported devices, drive review comments are generated on the device by Apple Intelligence and are not sent anywhere.</p>
+
+    <h3>5. Spot Data Included in the App</h3>
+    <p>Information about roadside stations, castles, scenic drives, and other spots is built into the App from public data and is unrelated to your information. Sources are listed under Settings › About in the App.</p>
+
+    <h3>6. Deleting Your Data</h3>
+    <ul>
+      <li><strong>Individual records</strong>: Delete drives one by one from the drive history in the Stats tab.</li>
+      <li><strong>All records</strong>: "Delete all records" in Settings deletes your drive records and spot visit history. This cannot be undone.</li>
+      <li><strong>Deleting the App</strong>: Deleting the App removes the records stored on the device. To delete records stored in iCloud, go to Settings › Apple Account › iCloud on your device and delete the App's data.</li>
+    </ul>
+
+    <h3>7. Contact</h3>
+    <ul>
+      <li>Provider: Wataru Goto</li>
+      <li>Contact: <a href="mailto:gdservice.app@gmail.com">gdservice.app@gmail.com</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../">プライバシーポリシー / Privacy</a> ・ <a href="../../support/">サポート / Support</a> ・ <a href="../../terms/">利用規約 / Terms</a><br>
+    © Wataru Goto
+  </div>
+</footer>
+
+</body>
+</html>
