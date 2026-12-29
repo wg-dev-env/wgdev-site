@@ -19,6 +19,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 /privacy/moshterm/      privacy/moshterm/index.html  Iroha Terminal のアプリ別ページ（差分）
 /privacy/saunalog/      privacy/saunalog/index.html  TotonoiNote のアプリ別ページ（差分）
 /privacy/drivespot/     privacy/drivespot/index.html Long Drive Holic のアプリ別ページ（差分）
+/privacy/growfit/       privacy/growfit/index.html   GrowFit のアプリ別ページ（差分）
 /support/               support/index.html           共通サポート（問い合わせ方法・FAQ）
 /terms/                 terms/index.html             利用規約（アプリ内課金・自動更新サブスクの条件を含む）
                         assets/style.css             全ページ共通のスタイル
@@ -29,7 +30,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 - サイト内リンクはすべて相対パスです。ドメインが決まる前でもローカルで確認でき、ドメイン確定後もそのまま動きます。
 - 体裁は Gasotrack の既存ポリシーページ（`public/index.html`）を土台にしています。スマホ幅で読め、OS の設定に合わせてライト／ダークを切り替えます。
 - 解析タグ・外部スクリプト・外部フォントは読み込みません（本文中の外部サイトへのリンクのみ）。
-- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`、Long Drive Holic は `com.wgdev.drivespot` → `drivespot`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
+- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`、Long Drive Holic は `com.wgdev.drivespot` → `drivespot`）を使っています。GrowFit だけは例外で、Bundle ID（`com.wgdev.GrowFitLog`）の末尾ではなく表示名に合わせて `growfit` にしています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
 
 ### アプリ別ページの役割
 
@@ -47,6 +48,7 @@ Iroha Terminal のページも、課金と RevenueCat を残すという決定�
 | Gasotrack | 51_Gasotrack `origin/develop`（`15488ab`） | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift` と呼び出し元（送信イベントと付く値）、`GeofenceManager.swift`・`EVSettingsView.swift`（自宅位置）、`VehicleFormView.swift`・`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB への検索）、`DataBackupService.swift`、mixpanel-swift 6.4.1 のソース（自動で付く項目） |
 | Iroha Terminal | 64_MoshTerm/blink `moshterm`（`50f0a546`） | `Blink/Info.plist`（権限文言）、`Blink/AppDelegate.m`・`Blink/Subscriptions/`（RevenueCat の初期化・購入・復元）、`Blink/GeoManager.m`・`Blink/Commands/geo.m`（位置情報）、`BlinkConfig/`（接続先・鍵の保存先）、`Blink/Custom/Diagnostics/`（診断記録）、purchases-ios 5.95.0 のソース（`HTTPClient.swift` の送信ヘッダ）。ほかは調査報告書 `apps-privacy-audit-s1` の Iroha Terminal の節による |
 | TotonoiNote | 52_Sauna_log `main`（`edeae9d`） | `project.yml`（権限文言・依存・entitlements）、`TotonoiNote/Services/HealthKitService.swift`・`TotonoiNote Watch App/Services/`（ヘルスケアの読み取り項目・ワークアウトの保存・モーション・通知）、`LocationService.swift`・`MapFacilitySearchService.swift`（位置情報・地図検索）、`FirestoreService.swift`（`saunas`・`articles` の読み取り）、`StoreService.swift`・`Products.storekit`（月額・年額の自動更新サブスク）、`SessionCSVExporter.swift`（書き出し）、`firestore.rules` |
+| GrowFit | 59_GrowFitLog `main`（`568fe17`） | `ios/project.yml`・`*.entitlements`・`Info.plist`（権限文言・背景モード・CloudKit・Live Activity）、`App/StoreBootstrap.swift`（同期するモデル）・`Models/`（保存する項目）、`GrowFitLogWatch/Services/HeartRateReader.swift`・`StaleWorkoutCleaner.swift`（ヘルスケアの読み取り）、`Services/FirestoreGymService.swift`・`Features/Gym/GymSearchView.swift`（`gyms` の読み取りと送る都道府県）、`Services/RestNotification.swift`・`GrowFitLogWatch/Services/WatchRestNotification.swift`・`Services/RestActivity.swift`（通知・Live Activity）、`Shared/WatchPayloads.swift`（iPhone と Watch の間で送る内容）、`App/StoreBackupManager.swift`・`Services/StoreRestoreService.swift`（端末内の退避と復旧）、`Features/Settings/SettingsView.swift` ほか（削除の手段）、`PrivacyInfo.xcprivacy`。Firestore のルールは 52_Sauna_log `main` の `firestore.rules` |
 | Long Drive Holic | 61_DriveSpot `main`（`edd92d4`） | `ios/project.yml`・`DriveSpot.entitlements`（権限文言・背景測位・CloudKit・WeatherKit）、`Models/`（保存する項目）、`Services/PlaceNameResolver.swift`（逆ジオコーディング）・`Services/WeatherProvider.swift`・`Features/Drive/HomeWeatherModel.swift`（天気）、`Services/DriveCoachNarrator.swift`（端末内の Foundation Models）、`Features/Collection/SpotDetailView.swift`（Apple マップへのリンク）、`Features/Settings/SettingsView.swift`（全削除）、`PrivacyInfo.xcprivacy` |
 
 ### ローカルでの確認
@@ -187,6 +189,18 @@ grep -rn '【' --include='*.html' .
 - **Firebase SDK の通信**: 利用者の記録は送っていないが、SDK の通信そのものが App Privacy 上の「収集」に当たらないかは、一杯図鑑と同じく確認していない。
 - **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/saunalog/` か `/privacy/` か。
 
+### GrowFit（59_GrowFitLog）
+
+2026-12-29 に App Store の申請対象に入れると決まった。アプリ別ページは、コード（`main` の `568fe17`）で確認できた事実だけで書いた。ページに書かずに残した事項（未確認）と、アプリ側で申請前に要る対応:
+
+- **体重・体調・筋肉痛のチェックインを iCloud に置いていること**: 手入力のこれらの値は SwiftData のモデルとして CloudKit のプライベートデータベースへ同期される。ヘルスケアから読む心拍数は保存も同期もしない。審査ガイドライン 5.1.3(ii) が「個人の健康情報」に手入力の体重・体調を含めるかによっては、この構成のまま申請できるかが問題になる（同期の方針は未決。ページは現状どおり「端末内と利用者ご自身の iCloud に保存する」と書いている）。方針が変わったら、ページの 2（表の 1〜3 行目）・3（4 つ目の項目）・5（iCloud の行）・7（すべてのデータの削除）を直す。
+- **ヘルスケアの書き込みの用途説明文**: `NSHealthUpdateUsageDescription`（「ワークアウトとしてヘルスケアに保存します」）が残っているが、書き込みの許可は求めていない（`HeartRateReader.swift:38` の `toShare: []`）。読み取りの説明文は心拍数の表示に直してある。アプリ側で書き込みの説明文を外す。
+- **Watch の背景モードと旧ビルドの後始末**: `WKBackgroundModes: workout-processing` と `StaleWorkoutCleaner`（旧ビルドが始めたワークアウトを回収して `finishWorkout()` で終える）が残っている。App Store から入れた利用者には回収対象が無いので、ページは「ヘルスケアに書き込まない」と書いた。申請前にアプリ側で両方を外す（審査ガイドライン 2.5.4）。
+- **アプリ内のリンク**: 設定の ABOUT はバージョンだけで、プライバシーポリシー（`/privacy/growfit/`）とサポートへのリンクが無い（審査ガイドライン 5.1.1(i)）。アプリ側に足す。
+- **Firebase SDK の通信**: 利用者の記録は送っていないが、SDK が付ける情報（SDK の版、アプリの識別情報など）と、SDK の通信そのものが App Privacy 上の「収集」に当たらないかは、TotonoiNote と同じく確認していない。Firestore（TotonoiNote と同じプロジェクト）の Data Access 監査ログが無効かも未確認。
+- **iPad での配布**: `project.yml` に `TARGETED_DEVICE_FAMILY` の指定が無く、XcodeGen の既定（iPhone と iPad）と 4 方向の回転の宣言から、iPad でも配布されると判断した（未確認）。iPad で配らないなら、ページの「iPadOS」とトップページの「iPad」を外す。
+- **App Store Connect に登録するポリシー URL**: `https://wg-dev-env.github.io/wgdev-site/privacy/growfit/` か `/privacy/` か。
+
 ### アプリ別ページが未作成のアプリ
 
 差分ページはまだ作っていない。作るときは各アプリのコードで次の点を確認する。
@@ -200,7 +214,7 @@ grep -rn '【' --include='*.html' .
 | 23_IPA_SA（SAStudy、`com.wgdev.sastudy`） | 取り扱う情報が端末内で完結するか | Vision を import |
 | 24_IPA_SC（SCStudy） | すべて | ローカルにクローンが無く未確認 |
 | 58_ViolinScoreMK（Bowscore、`com.violinscoremk.bowscore`） | マイク・音声の用途と保存先 | AVFoundation を import |
-| GrowFit・Kakeibo・DriveScope | 申請対象に入るか（提供者情報マスターの Bundle ID 一覧にはあるが、申請ステータス一覧には無い） | — |
+| Kakeibo・DriveScope | 申請対象に入るか（提供者情報マスターの Bundle ID 一覧にはあるが、申請ステータス一覧には無い） | — |
 
 ## 公開までの残り手順
 
