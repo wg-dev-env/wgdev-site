@@ -18,6 +18,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 /privacy/gasotrack/     privacy/gasotrack/index.html Gasotrack のアプリ別ページ（差分）
 /privacy/moshterm/      privacy/moshterm/index.html  Iroha Terminal のアプリ別ページ（差分）
 /privacy/saunalog/      privacy/saunalog/index.html  TotonoiNote のアプリ別ページ（差分）
+/privacy/drivespot/     privacy/drivespot/index.html Long Drive Holic のアプリ別ページ（差分）
 /privacy/growpace/      privacy/growpace/index.html  GrowPace のアプリ別ページ（差分）
 /support/               support/index.html           共通サポート（問い合わせ方法・FAQ）
 /terms/                 terms/index.html             利用規約（アプリ内課金・自動更新サブスクの条件を含む）
@@ -29,7 +30,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 - サイト内リンクはすべて相対パスです。ドメインが決まる前でもローカルで確認でき、ドメイン確定後もそのまま動きます。
 - 体裁は Gasotrack の既存ポリシーページ（`public/index.html`）を土台にしています。スマホ幅で読め、OS の設定に合わせてライト／ダークを切り替えます。
 - 解析タグ・外部スクリプト・外部フォントは読み込みません（本文中の外部サイトへのリンクのみ）。
-- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`、GrowPace は `com.wgdev.GrowPace` → `growpace`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
+- アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`、Long Drive Holic は `com.wgdev.drivespot` → `drivespot`、GrowPace は `com.wgdev.GrowPace` → `growpace`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
 
 ### アプリ別ページの役割
 
@@ -47,6 +48,7 @@ Iroha Terminal のページも、課金と RevenueCat を残すという決定�
 | Gasotrack | 51_Gasotrack `origin/develop`（`15488ab`） | `FuelTrackerApp.swift`（CloudKit・Mixpanel 初期化）、`AnalyticsManager.swift` と呼び出し元（送信イベントと付く値）、`GeofenceManager.swift`・`EVSettingsView.swift`（自宅位置）、`VehicleFormView.swift`・`FirestoreFuelService.swift`・`StationSearchService.swift`（参照 DB への検索）、`DataBackupService.swift`、mixpanel-swift 6.4.1 のソース（自動で付く項目） |
 | Iroha Terminal | 64_MoshTerm/blink `moshterm`（`50f0a546`） | `Blink/Info.plist`（権限文言）、`Blink/AppDelegate.m`・`Blink/Subscriptions/`（RevenueCat の初期化・購入・復元）、`Blink/GeoManager.m`・`Blink/Commands/geo.m`（位置情報）、`BlinkConfig/`（接続先・鍵の保存先）、`Blink/Custom/Diagnostics/`（診断記録）、purchases-ios 5.95.0 のソース（`HTTPClient.swift` の送信ヘッダ）。ほかは調査報告書 `apps-privacy-audit-s1` の Iroha Terminal の節による |
 | TotonoiNote | 52_Sauna_log `main`（`edeae9d`） | `project.yml`（権限文言・依存・entitlements）、`TotonoiNote/Services/HealthKitService.swift`・`TotonoiNote Watch App/Services/`（ヘルスケアの読み取り項目・ワークアウトの保存・モーション・通知）、`LocationService.swift`・`MapFacilitySearchService.swift`（位置情報・地図検索）、`FirestoreService.swift`（`saunas`・`articles` の読み取り）、`StoreService.swift`・`Products.storekit`（月額・年額の自動更新サブスク）、`SessionCSVExporter.swift`（書き出し）、`firestore.rules` |
+| Long Drive Holic | 61_DriveSpot `main`（`edd92d4`） | `ios/project.yml`・`DriveSpot.entitlements`（権限文言・背景測位・CloudKit・WeatherKit）、`Models/`（保存する項目）、`Services/PlaceNameResolver.swift`（逆ジオコーディング）・`Services/WeatherProvider.swift`・`Features/Drive/HomeWeatherModel.swift`（天気）、`Services/DriveCoachNarrator.swift`（端末内の Foundation Models）、`Features/Collection/SpotDetailView.swift`（Apple マップへのリンク）、`Features/Settings/SettingsView.swift`（全削除）、`PrivacyInfo.xcprivacy` |
 | GrowPace | 68_GrowPace `main`（`45d2dfc`） | `ios/project.yml`（権限文言・背景モード・依存）、`GrowPace/Services/HealthKitReader.swift`・`HealthKitBodyReader.swift`（ヘルスケアの読み取り項目）、`HealthKitWorkoutWriter.swift`・`RecordingSaver.swift`（計測した記録の保存）、`LocationService.swift`（計測中の位置情報）、`WeatherProvider.swift`（天気・大まかな位置）、`WatchGoalSender.swift`（Watch へ送る項目）、`App/StoreBootstrap.swift` と `Models/`（CloudKit に同期する項目）、`GrowPaceWatch/`（Watch の計測と受信）、`PrivacyInfo.xcprivacy` |
 
 ### ローカルでの確認
@@ -129,12 +131,14 @@ grep -rn '【' --include='*.html' .
 
 残っている事項:
 
+- **スタンド検索の都道府県の送信**: アプリはスタンド情報を都道府県で絞って取得する方式に変わる（選んだ都道府県を検索条件として送る。未選択なら過去の給油記録のスタンド住所から推定した都道府県を送る。店名などの検索語は送らない）。ページの「外部サービス」の表はこの方式で書いている。この改修を含む版が出荷されるまで、ページの記載が実際のアプリより先行する。
 - **アプリ側の改修との順序**: ページは上の改修が済んだ後の状態（「使用中のみ」で足りる、IP からの地域推定をしない、「利用状況の送信」で止められる）を書いている。改修を含む版が出荷されるまで、ページの記載が実際のアプリより先行する。公開・申請は改修版の出荷に合わせる。
 - **Mixpanel の管理画面での確認**: プロジェクトの保存期間（年数。ページは「Mixpanel の保存期間に従う」とだけ書いている）と、イベントに City / Region が付いているか（改修前の版で送ったぶんを含む）。
 - **Firebase `car-fuel-db` の確認**: Data Access 監査ログが無効か（有効だと検索語が残るため、App Privacy に Search History の追加が要る）、セキュリティルールが読み取り専用か。
+- **Firebase `gasoinformation` の確認**: スタンド検索が都道府県を検索条件として送るようになるため、`car-fuel-db` と同じく Data Access 監査ログが無効かを確かめる（セキュリティルールは `gas_stations` のみ公開読み取り・書き込み禁止）。
 - **App Privacy 回答の反映**: 上の回答を App Store Connect に入力し、アプリの `PrivacyInfo.xcprivacy` の宣言もそろえる（App Store Connect 上の入力済みかどうかは未確認）。
-- **Gasotrack リポジトリの既存ポリシーページ**（`docs/privacy-policy.md`・`public/index.html`）: 共通サイトの公開後にやめる（このリポジトリの作業範囲外）。
-- **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/gasotrack/` か `/privacy/` か。アプリ内に置くポリシーへのリンク（審査ガイドライン 5.1.1(i)）も同じ URL にする。
+- **Gasotrack リポジトリの既存ポリシーページ**（`docs/privacy-policy.md`・`public/index.html`）: 撤去する変更を Gasotrack 側で用意済み（未マージ。このリポジトリの作業範囲外）。
+- **App Store Connect に登録するポリシー URL**: アプリ内のリンク（審査ガイドライン 5.1.1(i)）は `/privacy/gasotrack/` を指す変更を Gasotrack 側で用意済み（未マージ）。App Store Connect にも同じ URL を登録する（登録は未実施）。
 
 ### 一杯図鑑（53_RamenDB）
 
