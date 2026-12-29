@@ -129,12 +129,13 @@ grep -rn '【' --include='*.html' .
 
 残っている事項:
 
+- **スタンド検索の都道府県の送信**: アプリはスタンド情報を都道府県で絞って取得する方式に変わる（選んだ都道府県を検索条件として送る。店名などの検索語は送らない）。ページの「外部サービス」の表はこの方式で書いている。この改修を含む版が出荷されるまで、ページの記載が実際のアプリより先行する。
 - **アプリ側の改修との順序**: ページは上の改修が済んだ後の状態（「使用中のみ」で足りる、IP からの地域推定をしない、「利用状況の送信」で止められる）を書いている。改修を含む版が出荷されるまで、ページの記載が実際のアプリより先行する。公開・申請は改修版の出荷に合わせる。
 - **Mixpanel の管理画面での確認**: プロジェクトの保存期間（年数。ページは「Mixpanel の保存期間に従う」とだけ書いている）と、イベントに City / Region が付いているか（改修前の版で送ったぶんを含む）。
 - **Firebase `car-fuel-db` の確認**: Data Access 監査ログが無効か（有効だと検索語が残るため、App Privacy に Search History の追加が要る）、セキュリティルールが読み取り専用か。
 - **App Privacy 回答の反映**: 上の回答を App Store Connect に入力し、アプリの `PrivacyInfo.xcprivacy` の宣言もそろえる（App Store Connect 上の入力済みかどうかは未確認）。
-- **Gasotrack リポジトリの既存ポリシーページ**（`docs/privacy-policy.md`・`public/index.html`）: 共通サイトの公開後にやめる（このリポジトリの作業範囲外）。
-- **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/gasotrack/` か `/privacy/` か。アプリ内に置くポリシーへのリンク（審査ガイドライン 5.1.1(i)）も同じ URL にする。
+- **Gasotrack リポジトリの既存ポリシーページ**（`docs/privacy-policy.md`・`public/index.html`）: 撤去する変更を Gasotrack 側で用意済み（未マージ。このリポジトリの作業範囲外）。
+- **App Store Connect に登録するポリシー URL**: アプリ内のリンク（審査ガイドライン 5.1.1(i)）は `/privacy/gasotrack/` を指す変更を Gasotrack 側で用意済み（未マージ）。App Store Connect にも同じ URL を登録する（登録は未実施）。
 
 ### 一杯図鑑（53_RamenDB）
 
