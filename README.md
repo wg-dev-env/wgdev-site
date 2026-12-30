@@ -31,6 +31,7 @@ GitHub Pages でそのまま配信できる静的サイトです。素の HTML /
 - 体裁は Gasotrack の既存ポリシーページ（`public/index.html`）を土台にしています。スマホ幅で読め、OS の設定に合わせてライト／ダークを切り替えます。
 - 解析タグ・外部スクリプト・外部フォントは読み込みません（本文中の外部サイトへのリンクのみ）。
 - アプリ別ページのパスは、Bundle ID の末尾を小文字にしたもの（`com.wgdev.ramenlog` → `ramenlog`、Iroha Terminal は `com.wgdevenv.moshterm` → `moshterm`、TotonoiNote は `com.watarugoto.SaunaLog` → `saunalog`、Long Drive Holic は `com.wgdev.drivespot` → `drivespot`、GrowPace は `com.wgdev.GrowPace` → `growpace`）を使っています。アプリ固有の FAQ を作るときは `/support/<同じ名前>/` に置きます（未作成）。
+- Bundle ID の接頭辞が異なるアプリ（`com.wgdev`・`com.wgdevenv`・`com.violinscoremk`）も、同じ提供者のアプリとして共通ポリシーの下に置きます（接頭辞ごとに提供者やポリシーを分けません）。
 
 ### アプリ別ページの役割
 
@@ -160,7 +161,7 @@ grep -rn '【' --include='*.html' .
 - **`whatsnew` コマンド**: RevenueCat の匿名 ID（`pid`）を付けて `WHATS_NEW_GITHUB_URL`（xcconfig で指定、実際の値は未確認）へリクエストする（`Blink/WhatsNew/Models.swift:76-94`）。ページには書いていない。リリース版で使えるなら、送信をやめるかページに足す。
 - **Blink Build の画面**（`api.blink.build` へメール・RevenueCat の ID を送り、`Purchases.logIn` で独自の利用者 ID を設定する。`Blink/BuildApi.swift`）: 通常は到達しないと推定（未確認）。到達しうると App Privacy で User ID・連絡先・「紐づく」の申告が要るため、ページは「到達しない」前提で書いた。コードから外すのが前提。
 - **接続先を削除したときのパスワード**: キーチェーンのパスワードを消すコードが無く、残ると推定（報告書 §6）。ページはキーチェーンの一般的な注意だけ書いた。
-- **Mac での配布**: Mac Catalyst が有効（`SUPPORTS_MACCATALYST = YES`）。Mac でも配るなら、共通ポリシーの対象範囲（iOS / iPadOS / watchOS）とページの「iOS / iPadOS」に macOS を足す。配らないなら App Store Connect で Mac の提供を外す。
+- **Mac での配布**: Mac Catalyst が有効（`SUPPORTS_MACCATALYST = YES`）。共通ポリシー・利用規約・サポートの対象範囲には macOS を加えた。Mac でも配るなら、アプリ別ページの「iOS / iPadOS」にも macOS を足す。配らないなら App Store Connect で Mac の提供を外す。
 - **Blink 由来であることの記載**: GPL-3.0 のフォークであることとソースの公開先は、ページに書いていない。配布できるかの確認（申請フローの要確認事項）とあわせて決める。
 - **App Privacy の回答**: 回答案はリポジトリ外（Firstmate のタスク資料 `iroha-billing-privacy-followup/app-privacy-answers.md`）にまとめた。要旨は「購入履歴（Purchases → Purchase History、目的は App Functionality と Analytics）と、RevenueCat に送られる IDFV（Identifiers → Device ID、目的は App Functionality）を申告し、どちらもユーザーに紐づけない・トラッキングなし」。Device ID は RevenueCat の案内では不要とされているが、SDK が毎回送っており保持の有無が確かめられないため申告する案にした。App Store Connect への入力は未。
 - **App Store Connect に登録するポリシー URL**: `https://【ドメイン】/privacy/moshterm/` か `/privacy/` か。
